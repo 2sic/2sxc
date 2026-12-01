@@ -7,7 +7,6 @@
 /// Use `Custom.Hybrid.Api12` or `Custom.Hybrid.Api14` as your real base classes
 /// </summary>
 [PrivateApi("This is the .net core Shim class for v12+")]
-[DnnLogExceptions]
 [ShowApiWhenReleased(ShowApiMode.Never)]
 internal partial class WebApiCoreShim: ServiceBase
 {

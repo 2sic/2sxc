@@ -11,8 +11,9 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
 
-// ReSharper disable once CheckNamespace
+#pragma warning disable IDE0130
 namespace System.Net.Http.Formatting;
+#pragma warning restore IDE0130
 
 /// <summary>
 /// <see cref="MediaTypeFormatter"/> class to handle Json.

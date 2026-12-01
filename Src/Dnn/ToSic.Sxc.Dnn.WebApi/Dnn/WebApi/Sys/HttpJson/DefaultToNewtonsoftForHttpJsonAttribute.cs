@@ -18,9 +18,6 @@ public class DefaultToNewtonsoftForHttpJsonAttribute : Attribute
     /// <param name="controllerSettings"></param>
     /// <param name="controllerDescriptor"></param>
     public void Initialize(HttpControllerSettings controllerSettings, HttpControllerDescriptor controllerDescriptor)
-        => SetDefaultNewtonsoftJsonFormatter(controllerSettings);
-
-    private void SetDefaultNewtonsoftJsonFormatter(HttpControllerSettings controllerSettings)
     {
         // Remove System.Text.Json JsonMediaTypeFormatter
         var formatters = controllerSettings.Formatters
