@@ -27,7 +27,7 @@ public class AppContent(
     AppWorkQuick<WorkTypePermissions> typePermissions,
     Generator<MultiPermissionsItems, MultiPermissionsItems.Options> itemsPermissions,
     AppWorkQuick<WorkListSlots> workFieldList,
-    AppWorkQuick<WorkEntities> workEntities,
+    AppWorkQuick<WorkEntitiesWithUrlFilter> workEntities,
     AppWorkQuick<WorkEntityDelete> entDelete,
     Generator<SimpleDataEditService, SimpleDataEditService.Options> dataControllerLazy)
     : ServiceWithSetup<AppContent.Options>("Sxc.ApiApC",

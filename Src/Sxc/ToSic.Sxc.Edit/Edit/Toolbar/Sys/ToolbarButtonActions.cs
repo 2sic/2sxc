@@ -11,7 +11,7 @@ namespace ToSic.Sxc.Edit.Toolbar.Sys;
     NameIds = ["System.ToolbarButtonActions"], // Internal name for the system, used in some entity-pickers to configure Metadata of Content-Types. Can change at any time.
     Type = DataSourceType.System,
     Audience = Audience.System,
-    DataConfidentiality = DataConfidentiality.Public,
+    DataConfidentiality = DataConfidentiality.Confidential, // Only used in very special scenarios where the user must already be admin
     UiHint = "Buttons")]
 // ReSharper disable once UnusedMember.Global
 [ShowApiWhenReleased(ShowApiMode.Never)]
