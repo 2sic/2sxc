@@ -1,21 +1,20 @@
 ﻿using ToSic.Eav.Apps.Sys.AppStack;
-using ToSic.Sxc.Data;
 using ToSic.Sxc.Data.Sys.Decorators;
 using ToSic.Sxc.Edit.Toolbar.Sys.Rules;
 using static ToSic.Sxc.Edit.Toolbar.Sys.Rules.ToolbarRuleToolbar;
 
 namespace ToSic.Sxc.Edit.Toolbar.Sys.ToolbarBuilder;
 
-partial record ToolbarBuilder
+internal class ToolbarDemoHelper(ToolbarBuilder builder)
 {
     /// <summary>
     /// Detect if switch to demo is needed.
     /// </summary>
     /// <returns></returns>
-    private bool ShouldSwitchToItemDemoMode()
+    internal bool ShouldSwitchToItemDemoMode()
     {
         // If no root provided, we can't check demo mode as of now, so return
-        var root = Configuration?.DemoCheckItem?.Entity;
+        var root = builder.Configuration?.DemoCheckItem?.Entity;
         if (root == null)
             return false;
 
@@ -24,23 +23,20 @@ partial record ToolbarBuilder
             return false;
 
         // Check if we have a target, if not, then go into demo-mode
-        var target = (FindRule<ToolbarRuleForParams>()?.Target as ICanBeEntity)?.Entity;
+        var target = (builder.FindRule<ToolbarRuleForParams>()?.Target as ICanBeEntity)?.Entity;
         if (target == null)
             return true;
 
         // If the root and target are the same, then the toolbar should work
         // because it's meant to create a new entry right here
-        if (root.EntityId == target.EntityId)
-            return false;
-
-        return true;
+        return root.EntityId != target.EntityId;
     }
 
     /// <summary>
     /// Create a fresh Toolbar which only shows infos about item being in demo-mode
     /// </summary>
     /// <returns></returns>
-    private ToolbarBuilder CreateStandaloneItemDemoToolbar()
+    internal ToolbarBuilder CreateStandaloneItemDemoToolbar()
     {
         var rules = new List<ToolbarRuleBase>();
 
@@ -49,9 +45,9 @@ partial record ToolbarBuilder
         AddRuleOfOriginal<ToolbarRuleForParams>();
         AddRuleOfOriginal<ToolbarRuleSettings>();
 
-        var tlb = this with { Rules = rules };
-        var keyOrMessage = Configuration?.DemoMessage;
-        var allResources = Services.ExCtx.Value.AllResources;
+        var tlb = builder with { Rules = rules };
+        var keyOrMessage = builder.Configuration?.DemoMessage;
+        var allResources = builder.Services.ExCtx.Value.AllResources;
         var message = keyOrMessage == null
             ? allResources.Get<string>($"{AppStackConstants.RootNameResources}.Toolbar.IsDemoSubItem")
             : keyOrMessage.StartsWith($"{AppStackConstants.RootNameResources}.")
@@ -66,7 +62,7 @@ partial record ToolbarBuilder
         // return true/false to indicate if it was added
         bool AddRuleOfOriginal<T>(Func<T, T>? tweak = null) where T : ToolbarRuleBase
         {
-            var possibleParams = FindRule<T>();
+            var possibleParams = builder.FindRule<T>();
             if (possibleParams == null)
                 return false;
             var tweaked = tweak?.Invoke(possibleParams);
@@ -74,8 +70,4 @@ partial record ToolbarBuilder
             return true;
         }
     }
-
-
-
-        
 }

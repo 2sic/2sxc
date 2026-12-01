@@ -16,7 +16,7 @@ internal class ItemToolbarV14(IToolbarBuilder toolbar, IEntity? entity = null)
 
     protected string? ContextAttribute()
     {
-        var ctx = (ToolbarBuilder as IToolbarBuilderInternal)?.GetContext();
+        var ctx = (ToolbarBuilder as IToolbarBuilderContext)?.GetContext();
         return ctx == null
             ? null
             : HtmlAttribute.Create(ContextAttributeName, JsonSerializer.Serialize(ctx, JsonOptions.SafeJsonForHtmlAttributes)).ToString();

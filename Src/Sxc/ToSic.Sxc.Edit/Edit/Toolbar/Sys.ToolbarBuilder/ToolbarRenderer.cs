@@ -6,45 +6,40 @@ using Attribute = ToSic.Razor.Markup.Attribute;
 
 namespace ToSic.Sxc.Edit.Toolbar.Sys.ToolbarBuilder;
 
-partial record ToolbarBuilder
+internal class ToolbarRenderer(ToolbarBuilder builder)
 {
     private const string ErrRenderMessage = "error: can't render toolbar to html, missing context";
 
-    /// <summary>
-    /// Also overwrite ToString() to keep functionality similar to before switch from class to record.
-    /// Probably not relevant though.
-    /// </summary>
-    /// <returns></returns>
-    public override string ToString() => ToHtmlString();
-
-    protected override string ToHtmlString()
+    public string ToHtmlString()
     {
         // Get edit, but don't exit if null, as the Render (later on) will add comments if Edit is null
-        var editSvc = Services.ExCtx.Value.GetService<IEditService>(reuse: true);
+        var editSvc = builder.Services.ExCtx.Value.GetService<IEditService>(reuse: true);
 
         // As the config can change before render, put `this` into a variable first
-        var finalToolbar = this;
+        var finalToolbar = builder;
         var (enabled, showNonAdmin) = CheckShowConditions(editSvc);
 
         // If we show to everyone, then we must make sure that the toolbars API is loaded in JS
         // since in this case it may not be activated
         if (showNonAdmin)
         {
-            Services.ExCtx.Value.GetService<IPageService>(reuse: true)
+            builder.Services.ExCtx.Value.GetService<IPageService>(reuse: true)
                 .Activate(SxcPageFeatures.ToolbarsInternal.NameId);
 
-            finalToolbar = this with { Configuration = Configuration with { ShowForce = true } };
+            finalToolbar = builder with { Configuration = builder.Configuration with { ShowForce = true } };
         }
 
         // Show toolbar or a Demo-Informative-Toolbar
-        if (ShouldSwitchToItemDemoMode())
-            finalToolbar = CreateStandaloneItemDemoToolbar();       // Implement Demo-Mode with info-button only
+        var demoChecker = new ToolbarDemoHelper(builder);
+        if (demoChecker.ShouldSwitchToItemDemoMode())
+            finalToolbar = demoChecker.CreateStandaloneItemDemoToolbar();       // Implement Demo-Mode with info-button only
 
         // don't show toolbar if not enabled (or not for everyone)
         return enabled
-            ? finalToolbar.Render(editSvc)
+            ? Render(finalToolbar, editSvc)
             : "";
     }
+
 
     private (bool enabled, bool showNonAdmin) CheckShowConditions(IEditService? editSvc)
     {
@@ -54,18 +49,15 @@ partial record ToolbarBuilder
         // Check force show for Everyone, because
         // 1. the configuration says so
         // 2. because the page-level Edit object says we're in demo mode
-        var showNonAdmins = Configuration.ShowForEveryone == true;
+        var showNonAdmins = builder.Configuration.ShowForEveryone == true;
         enabled = enabled || showNonAdmins;
 
         // Check if enabled for certain groups
-        //if (ExCtx != null! /* paranoid */)
-        {
-            var user = Services.ExCtx.Value.CmsContext.User;
-            var overrideShow = new ToolbarConfigurationShowHelper()
-                .OverrideShowBecauseOfRoles(Configuration, user);
-            enabled = overrideShow ?? enabled;
-            showNonAdmins = overrideShow ?? showNonAdmins;
-        }
+        var user = builder.Services.ExCtx.Value.CmsContext.User;
+        var overrideShow = new ToolbarConfigurationShowHelper()
+            .OverrideShowBecauseOfRoles(builder.Configuration, user);
+        enabled = overrideShow ?? enabled;
+        showNonAdmins = overrideShow ?? showNonAdmins;
 
         // If enabled, then still check if conditions would deny again
         // Check if conditions don't allow - in which case we return nothing.
@@ -73,31 +65,29 @@ partial record ToolbarBuilder
         if (!enabled)
             return (enabled, showNonAdmins);
 
-        if (Configuration.Condition == false || Configuration.ConditionFunc?.Invoke() == false)
+        if (builder.Configuration.Condition == false || builder.Configuration.ConditionFunc?.Invoke() == false)
             return (false, false);
 
         return (enabled, showNonAdmins);
     }
 
 
-
-
-    private string Render(IEditService? edit)
+    private string Render(ToolbarBuilder builder, IEditService? edit)
     {
-        var mode = Configuration.HtmlMode?.ToLowerInvariant()
+        var mode = builder.Configuration.HtmlMode?.ToLowerInvariant()
                    ?? ToolbarHtmlModes.OnTag;
         switch (mode)
         {
             case ToolbarHtmlModes.OnTag:
                 return edit == null
                     ? new Attribute(ToolbarConstants.ToolbarAttributeName, ErrRenderMessage).ToString() // add error
-                    : new ItemToolbarV14(this).Render(true).ToString();
+                    : new ItemToolbarV14(builder).Render(true).ToString();
             case ToolbarHtmlModes.Standalone:
                 return edit == null
                     ? $"<!-- {ErrRenderMessage} -->" // add error
-                    : new ItemToolbarV14(this).Render(false).ToString();
+                    : new ItemToolbarV14(builder).Render(false).ToString();
             case ToolbarHtmlModes.Json:
-                var rules = Rules
+                var rules = builder.Rules
                     .Select(r => r.ToString())
                     .Where(r => r != "")
                     .ToArray();
@@ -107,5 +97,4 @@ partial record ToolbarBuilder
         }
 
     }
-        
 }

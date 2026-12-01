@@ -19,7 +19,7 @@ partial record ToolbarBuilder
         ITweakButton? tweakMixin = null,
         [CallerMemberName] string? methodName = default)
     {
-        TargetCheck(target);
+        ToolbarTargets.TargetCheck(target);
         var pars = PreCleanParams(tweak, tweakMixin: tweakMixin, defOp: OprAuto, operation: operation, ui: ui, parameters: parameters, methodName: methodName);
         var command = new ToolbarRuleForEntity(
             commandName: commandName,

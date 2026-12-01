@@ -21,13 +21,13 @@ partial record ToolbarBuilder
         // process tweaks, but skip early to reduce calls if null
         var tweaks = tweak == null
             ? null
-            : RunTweaksOrErrorIfCombined(tweak: tweak, ui: ui, parameters: parameters, methodName: methodName);
+            : ToolbarTweakHandler.MergeOrThrowIfCombined(tweak: tweak, ui: ui, parameters: parameters, methodName: methodName);
         var paramsTweaked = tweaks == null && parameters == null
             ? null
             : Utils.PrepareParams(parameters, tweaks);
 
         var uiTweaked = PrepareUi(ui, tweaks: tweaks?.UiMerge);
-        TargetCheck(target);
+        ToolbarTargets.TargetCheck(target);
         return this.AddInternal([
                 new ToolbarRuleCustom(
                     verb,

@@ -51,6 +51,25 @@ public partial record ToolbarBuilder(ToolbarBuilder.MyServices Services)
     #endregion
 
 
+
+    #region ToString / ToHtmlString
+
+    /// <summary>
+    /// Also overwrite ToString() to keep functionality similar to before switch from class to record.
+    /// Probably not relevant though.
+    /// </summary>
+    /// <returns></returns>
+    public override string ToString() => ToHtmlString();
+
+    /// <summary>
+    /// Override ToHtmlString so the normal output is as expected.
+    /// </summary>
+    /// <returns></returns>
+    protected override string ToHtmlString() => new ToolbarRenderer(this).ToHtmlString();
+
+    #endregion
+
+
     internal IToolbarBuilder Toolbar(
         string toolbarTemplate,
         object? target = default,
@@ -69,7 +88,7 @@ public partial record ToolbarBuilder(ToolbarBuilder.MyServices Services)
     }
 
 
-    private T? FindRule<T>() where T : class => Rules.FirstOrDefault(r => r is T) as T;
+    internal T? FindRule<T>() where T : class => Rules.FirstOrDefault(r => r is T) as T;
 
 
     #region Enumerators

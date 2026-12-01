@@ -42,7 +42,7 @@ partial record ToolbarBuilder
         // Process tweaks #1, but skip early to reduce calls if null
         var tweaks = tweak == null && tweakMixin == null
             ? null
-            : RunTweaksOrErrorIfCombined(tweak: tweak, tweakMixin: tweakMixin, ui: ui, parameters: parameters, prefill: prefill, filter: filter, methodName: methodName);
+            : ToolbarTweakHandler.MergeOrThrowIfCombined(tweak: tweak, tweakMixin: tweakMixin, ui: ui, parameters: parameters, prefill: prefill, filter: filter, methodName: methodName);
 
         // Process tweaks #2
         var paramsString = tweaks == null && parameters == null
@@ -84,7 +84,7 @@ partial record ToolbarBuilder
         string? contentType = null
     )
     {
-        TargetCheck(target);
+        ToolbarTargets.TargetCheck(target);
         var command = new ToolbarRuleForEntity(
             commandName: verb,
             decoHelper: Services.ToolbarButtonHelper.Value,
@@ -193,7 +193,7 @@ partial record ToolbarBuilder
         // TargetCheck(target);
 
         var finalTypes = GetMetadataTypeNames(target, contentTypes);
-        var realContext = GenerateContext(target, context);
+        var realContext = new ToolbarContextBuilder(Services, Log).TryBuild(target, context);
 
         var mdsToAdd = finalTypes
             .Select(ToolbarRuleBase (type) =>

@@ -1,18 +1,5 @@
 ﻿namespace ToSic.Sxc.Edit.Toolbar;
 
-internal interface IToolbarBuilderInternal
-{
-    [PrivateApi("WIP / Debugging")]
-    [ShowApiWhenReleased(ShowApiMode.Never)]
-    ToolbarContext? GetContext();
-
-    [PrivateApi("WIP 14.07.04")]
-    [ShowApiWhenReleased(ShowApiMode.Never)]
-    IToolbarBuilder Context(
-        object target
-    );
-}
-
 public partial interface IToolbarBuilder
 {
     /// <summary>

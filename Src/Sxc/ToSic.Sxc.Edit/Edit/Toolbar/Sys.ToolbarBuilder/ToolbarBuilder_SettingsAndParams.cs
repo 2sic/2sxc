@@ -1,5 +1,4 @@
-﻿using ToSic.Eav.Apps.Assets;
-using ToSic.Sxc.Edit.Toolbar.Sys.Rules;
+﻿using ToSic.Sxc.Edit.Toolbar.Sys.Rules;
 
 namespace ToSic.Sxc.Edit.Toolbar.Sys.ToolbarBuilder;
 
@@ -31,7 +30,7 @@ partial record ToolbarBuilder
         string? context = default
     )
     {
-        TargetCheck(target);
+        ToolbarTargets.TargetCheck(target);
         var clone = new ToolbarBuilder(this) { Rules = [.. Rules] }; // initialize Rules with spread operator syntax because it is reference type
 
         // see if we already have a params rule, if yes remove to then later clone and add again
@@ -40,7 +39,7 @@ partial record ToolbarBuilder
             clone.Rules.Remove(previous);
 
         // detect if the first parameter (target) is a parameters object
-        (target, parameters) = FixTargetIsParameters(target, parameters);
+        (target, parameters) = ToolbarTargets.FixTargetIsParameters(target, parameters);
 
         // Use new or previous target
         target ??= previous?.Target;
@@ -56,7 +55,7 @@ partial record ToolbarBuilder
             target: target,
             ui: parts.Ui,
             parameters: parts.Parameters,
-            context: GenerateContext(target, context) ?? previous?.Context,
+            context: new ToolbarContextBuilder(Services, Log).TryBuild(target, context) ?? previous?.Context,
             decoHelper: Services.ToolbarButtonHelper.Value
         );
 
@@ -65,25 +64,5 @@ partial record ToolbarBuilder
         return clone;
     }
 
-    private static void TargetCheck(object? target)
-    {
-        if (target is IAsset)
-            throw new("Got a 'target' parameter which seems to be an adam-file. " +
-                      "This is not allowed. " +
-                      "Were you trying to target the .Metadata of this file? if so, add .Metadata to the target object.");
 
-    }
-
-    private static (object? target, object? parameters) FixTargetIsParameters(object? target, object? parameters)
-    {
-        // No target, or parameters supplied
-        if (parameters != null || target == null)
-            return (target, parameters);
-
-        // Basically only keep the target as is, if it's a known target
-        if (target is IEntity or ICanBeEntity or IEnumerable<IEntity> or IEnumerable<ICanBeEntity>)
-            return (target, null);
-
-        return (null, target);
-    }
 }
