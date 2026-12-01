@@ -34,7 +34,7 @@ public static class ToolbarContextExtensions
     /// <returns></returns>
     [PrivateApi("WIP / Debugging")]
     [ShowApiWhenReleased(ShowApiMode.Never)]
-    internal static ToolbarContext? GetContext2(this ToolbarBuilder.ToolbarBuilder tlb)
+    internal static ToolbarContext? GetContext(this ToolbarBuilder.ToolbarBuilder tlb)
         => tlb.Rules.OfType<ToolbarRuleContext>().FirstOrDefault()?.Context
            ?? tlb.Rules.FirstOrDefault(r => r.Context != null)?.Context;
 
