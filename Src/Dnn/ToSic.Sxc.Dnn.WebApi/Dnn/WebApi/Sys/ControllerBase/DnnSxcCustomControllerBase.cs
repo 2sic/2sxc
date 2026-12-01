@@ -19,11 +19,9 @@ namespace ToSic.Sxc.Dnn.WebApi.Sys;
 /// so rename etc. should never be a problem.
 /// </summary>
 [PrivateApi("This is an internal base class used for the App ApiControllers. Make sure the implementations don't break")]
-// Note: 2022-02 2dm I'm not sure if this was ever published as the official api controller, but it may have been?
-[DnnLogExceptions]
 // Can't hide in Intellisense, because that would hide it for all derived classes too
 // [ShowApiWhenReleased(ShowApiMode.Never)]
-public abstract class DnnSxcCustomControllerBase() : DnnApiController, IHasLog // DnnSxcControllerRoot
+public abstract class DnnSxcCustomControllerBase() : DnnApiController, IHasLog
 {
     #region Constructor & DI / Setup
 

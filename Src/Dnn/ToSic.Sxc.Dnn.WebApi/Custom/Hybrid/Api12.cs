@@ -24,7 +24,7 @@ namespace Custom.Hybrid;
 /// </summary>
 [PrivateApi("Deprecated; hidden in v22; previously public")]
 [DnnLogExceptions]
-[DefaultToNewtonsoftForHttpJson]
+[ConfigureJsonOnlyResponse, DefaultToNewtonsoftForHttpJson]
 public abstract partial class Api12(string logSuffix) : DnnSxcCustomControllerBase(logSuffix), IDynamicCode12,
     IDynamicWebApi, IHasCodeLog, ICreateInstance
 {

@@ -3,8 +3,9 @@ using ToSic.Sxc.Dnn.Run;
 using ToSic.Sxc.Dnn.WebApi.Sys;
 using ToSic.Sxc.Dnn.WebApi.Sys.HttpJson;
 
-// ReSharper disable once CheckNamespace
+#pragma warning disable IDE0130
 namespace Custom.Dnn;
+#pragma warning restore IDE0130
 
 /// <summary>
 /// This is the base class for all custom API Controllers. <br/>
@@ -12,7 +13,7 @@ namespace Custom.Dnn;
 /// </summary>
 [PrivateApi("Deprecated; hidden in v22; previously public")]
 [DnnLogExceptions]
-[DefaultToNewtonsoftForHttpJson]
+[ConfigureJsonOnlyResponse, DefaultToNewtonsoftForHttpJson]
 public abstract class Api12(string logSuffix) : Hybrid.Api12(logSuffix), IDynamicWebApi, IHasDnn
 {
     protected Api12() : this("Dnn12") { }

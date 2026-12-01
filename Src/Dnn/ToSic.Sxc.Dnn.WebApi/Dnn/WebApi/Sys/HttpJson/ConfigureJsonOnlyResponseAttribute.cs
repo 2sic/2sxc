@@ -6,7 +6,7 @@ namespace ToSic.Sxc.Dnn.WebApi.Sys.HttpJson;
 /// <summary>
 /// Configure the WebApi controller to only use JSON responses.
 /// This should enforce JSON formatting.
-/// It's only needed in .net4x where the default is xml.
+/// It's only needed in .net4x where the default was xml.
 /// </summary>
 /// <remarks>
 /// The proper way to implement per-controller configuration is to create a custom attribute that implements IControllerConfiguration and
