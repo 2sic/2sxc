@@ -2,11 +2,12 @@
 using ToSic.Eav.Apps.Sys.Catalog;
 using ToSic.Eav.Metadata;
 using ToSic.Eav.Metadata.Sys;
+using ToSic.Sxc.Edit.Toolbar.Sys.ToolbarBuilder;
 using ToSic.Sys.Utils;
 
 namespace ToSic.Sxc.Edit.Toolbar.Sys;
 
-internal class ToolbarContextBuilder(ToolbarBuilder.ToolbarBuilder.MyServices services, ILog parentLog): HelperBase(parentLog, "Tlb.Ctx")
+internal class ToolbarContextBuilder(ToolbarBuilderServices services, ILog parentLog): HelperBase(parentLog, "Tlb.Ctx")
 {
     internal const int NoAppId = -1;
 

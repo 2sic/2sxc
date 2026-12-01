@@ -1,5 +1,4 @@
-﻿using System.Runtime.ConstrainedExecution;
-using ToSic.Sxc.Web.Sys.Url;
+﻿using ToSic.Sxc.Web.Sys.Url;
 using ToSic.Sys.Utils;
 
 namespace ToSic.Sxc.Edit.Toolbar.Sys.ToolbarBuilder;

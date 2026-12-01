@@ -17,7 +17,7 @@ partial record ToolbarBuilder
         string? context = null
     )
     {
-        var pars = PreCleanParams(tweak, defOp: OprNone, operation: operation, ui: ui, parameters: parameters);
+        var pars = this.PreCleanParams(tweak, defOp: OprNone, operation: operation, ui: ui, parameters: parameters);
 
         return AddEntityRule(name, target, pars).Builder;
     }

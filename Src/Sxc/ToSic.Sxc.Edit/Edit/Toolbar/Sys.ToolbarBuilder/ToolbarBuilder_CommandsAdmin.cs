@@ -22,11 +22,13 @@ partial record ToolbarBuilder
         var tweaks = tweak == null
             ? null
             : ToolbarTweakHandler.MergeOrThrowIfCombined(tweak: tweak, ui: ui, parameters: parameters, methodName: methodName);
+
+        var utils = Services.Utils;
         var paramsTweaked = tweaks == null && parameters == null
             ? null
-            : Utils.PrepareParams(parameters, tweaks);
+            : utils.PrepareParams(parameters, tweaks);
 
-        var uiTweaked = PrepareUi(ui, tweaks: tweaks?.UiMerge);
+        var uiTweaked = utils.PrepareUi(ui, group: Configuration?.Group, tweaks: tweaks?.UiMerge);
         ToolbarTargets.TargetCheck(target);
         return this.AddInternal([
                 new ToolbarRuleCustom(

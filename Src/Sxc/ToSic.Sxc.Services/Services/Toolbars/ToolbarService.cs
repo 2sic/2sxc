@@ -72,7 +72,7 @@ internal class ToolbarService(Generator<IToolbarBuilder> toolbarGenerator)
             tlb = tlb.Settings(ui: _defaultUi);
 
         if (context.HasValue())
-            tlb = ((ToolbarBuilder)tlb).AddInternal([new ToolbarRuleGeneric($"context?{context}")]);
+            tlb = ((ToolbarBuilder)tlb).AddInternal([new ToolbarRuleGeneric($"{ToolbarRuleContext.CommandName}?{context}")]);
 
         return l.Return(tlb);
     }

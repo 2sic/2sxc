@@ -16,7 +16,7 @@ partial record ToolbarBuilder
         => this.AddInternal([
             new ToolbarRuleSettings(show: show, hover: hover, follow: follow, classes: classes,
                 autoAddMore: autoAddMore,
-                ui: PrepareUi(ui), parameters: Utils.Par2Url.Serialize(parameters))
+                ui: Services.Utils.PrepareUi(ui: ui, group: Configuration?.Group), parameters: Services.Utils.Par2Url.Serialize(parameters))
         ]);
 
 
@@ -45,9 +45,10 @@ partial record ToolbarBuilder
         target ??= previous?.Target;
 
         // Must create a new one, to not change the original which is still in the original object
-        var uiWithPrevious = PrepareUi(previous?.Ui, ui);
-        var partsWithPrevious = Utils.Par2Url.SerializeWithChild(previous?.Parameters, parameters);
-        var parts = PreCleanParams(tweak, defOp: ToolbarRuleOps.OprNone, ui: uiWithPrevious, parameters: partsWithPrevious, prefill: prefill);
+        var utils = Services.Utils;
+        var uiWithPrevious = utils.PrepareUi(ui: previous?.Ui, uiMerge: ui, group: Configuration?.Group);
+        var partsWithPrevious = utils.Par2Url.SerializeWithChild(previous?.Parameters, parameters);
+        var parts = this.PreCleanParams(tweak, defOp: ToolbarRuleOps.OprNone, ui: uiWithPrevious, parameters: partsWithPrevious, prefill: prefill);
 
         //var parsWithPrefill = Utils.Prefill2Url.SerializeWithChild(partsWithPrevious, prefill, PrefixPrefill);
 

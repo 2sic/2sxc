@@ -20,7 +20,7 @@ partial record ToolbarBuilder
         [CallerMemberName] string? methodName = default)
     {
         ToolbarTargets.TargetCheck(target);
-        var pars = PreCleanParams(tweak, tweakMixin: tweakMixin, defOp: OprAuto, operation: operation, ui: ui, parameters: parameters, methodName: methodName);
+        var pars = this.PreCleanParams(tweak, tweakMixin: tweakMixin, defOp: OprAuto, operation: operation, ui: ui, parameters: parameters, methodName: methodName);
         var command = new ToolbarRuleForEntity(
             commandName: commandName,
             decoHelper: Services.ToolbarButtonHelper.Value,

@@ -48,7 +48,7 @@ partial record ToolbarBuilder
         string? operation = null
     )
     {
-        var pars = PreCleanParams(tweak, defOp: OprAdd, operation: operation, ui: ui, parameters: parameters);
+        var pars = this.PreCleanParams(tweak, defOp: OprAdd, operation: operation, ui: ui, parameters: parameters);
         return AddEntityRule(ActionNames.Fields, target, pars, propsKeep: [KeyContentType], contentType: target as string).Builder;
     }
 

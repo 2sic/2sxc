@@ -1,6 +1,4 @@
 ﻿using System.Collections;
-using ToSic.Eav.Apps;
-using ToSic.Sxc.Code.Context.Sys;
 using ToSic.Sxc.Edit.Toolbar.Sys.Rules;
 using ToSic.Sxc.Web.Sys.Html;
 
@@ -20,20 +18,11 @@ namespace ToSic.Sxc.Edit.Toolbar.Sys.ToolbarBuilder;
 /// Record: it's implemented as a `record` since we will clone it whenever a button is added or a rule is updated.
 /// </remarks>
 [ShowApiWhenReleased(ShowApiMode.Never)]
-public partial record ToolbarBuilder(ToolbarBuilder.MyServices Services)
+public partial record ToolbarBuilder(ToolbarBuilderServices Services)
     : HybridHtmlString, IEnumerable<string>, IToolbarBuilder
 {
 
     #region Constructors and Init
-
-    /// <summary>
-    /// Special case of child services; grouped together to make cloning the main object easier.
-    /// </summary>
-    public sealed record MyServices(
-        LazySvc<ToolbarButtonDecoratorHelper> ToolbarButtonHelper,
-        LazySvc<IAppsCatalog> AppsCatalog,
-        Ctx<ICodeContext> ExCtx)
-        : DependenciesBase(connect: [ToolbarButtonHelper, AppsCatalog]);
 
     public ILog Log { get; } = LogFactory.Create(SxcLogName + ".TlbBld");
 
@@ -42,9 +31,6 @@ public partial record ToolbarBuilder(ToolbarBuilder.MyServices Services)
     #region Object state, init only for cloning
 
     internal ToolbarBuilderConfiguration Configuration { get; init; } = new();
-
-    [field: AllowNull, MaybeNull]
-    private ToolbarBuilderUtilities Utils => field ??= new();
 
     internal List<ToolbarRuleBase> Rules { get; init; } = [];
 
@@ -80,7 +66,7 @@ public partial record ToolbarBuilder(ToolbarBuilder.MyServices Services)
         object? prefill = default
     )
     {
-        var updated = this.AddInternal([new ToolbarRuleToolbar(toolbarTemplate, ui: PrepareUi(ui))]);
+        var updated = this.AddInternal([new ToolbarRuleToolbar(toolbarTemplate, ui: Services.Utils.PrepareUi(ui: ui, group: Configuration?.Group))]);
         // If anything is not null, then we must specify it
         return new[] { target, parameters, prefill, tweak }.Any(x => x != null)
             ? updated.Parameters(target, tweak: tweak, parameters: parameters, prefill: prefill)
@@ -106,11 +92,11 @@ public partial record ToolbarBuilder(ToolbarBuilder.MyServices Services)
         // to not-hover by default. 
         // The rule must be added to the top of the list, so that any other settings will take precedence,
         // Including UI rules added to the toolbar itself
-        if (Configuration.HtmlMode == ToolbarHtmlModes.Standalone)
-        {
-            var standaloneSettings = new ToolbarRuleSettings(show: "always", hover: "none");
-            rulesToDeliver = [standaloneSettings, .. Rules];
-        }
+        if (Configuration.HtmlMode != ToolbarHtmlModes.Standalone)
+            return rulesToDeliver.Select(r => r.ToString()).GetEnumerator();
+
+        var standaloneSettings = new ToolbarRuleSettings(show: "always", hover: "none");
+        rulesToDeliver = [standaloneSettings, .. Rules];
 
         return rulesToDeliver.Select(r => r.ToString()).GetEnumerator();
     }
