@@ -19,7 +19,7 @@ internal class ToolbarBuilderUtilities
     /// Helper to process 'parameters' to url, ensuring lower-case etc. 
     /// </summary>
     [field: AllowNull, MaybeNull]
-    public ObjectToUrl Par2Url => field ??= new()//null, [new UrlValueCamelCase()])
+    public ObjectToUrl Par2Url => field ??= new()
     {
         MyOptions = new()
         {
@@ -61,10 +61,7 @@ internal class ToolbarBuilderUtilities
 
     #region UI Processing
 
-    internal static ObjectToUrl GetUi2Url() => new() //null, [
-    //    new UrlValueCamelCase(),
-    //    new UiValueProcessor()
-    //])
+    internal static ObjectToUrl GetUi2Url() => new()
     {
         MyOptions = new()
         {

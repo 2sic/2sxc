@@ -6,7 +6,7 @@ namespace ToSic.Sxc.Edit.Toolbar.Sys.ToolbarBuilder;
 /// <summary>
 /// Helper to process parameters passed to the toolbar, merge them etc.
 /// </summary>
-internal static class ToolbarBuilderParams
+internal static class ToolbarParamsCleaner
 {
     internal class CleanedParams
     {

@@ -15,7 +15,7 @@ internal class ToolbarMetadataBuilder(ILog log)
         object target,
         string? contentTypes,
         string? context,
-        ToolbarBuilderParams.CleanedParamsWithParts pars)
+        ToolbarParamsCleaner.CleanedParamsWithParts pars)
     {
         var finalTypes = GetMetadataTypeNames(target, contentTypes);
         var realContext = new ToolbarContextBuilder(builder.Services, log).TryBuild(target, context);

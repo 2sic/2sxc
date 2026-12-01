@@ -34,7 +34,7 @@ internal static class ToolbarBuilderExtensions
         this ToolbarBuilder original,
         string verb,
         object? target,
-        ToolbarBuilderParams.CleanedParams pars,
+        ToolbarParamsCleaner.CleanedParams pars,
         string[]? propsSkip = null,
         string[]? propsKeep = null,
         string? contentType = null
