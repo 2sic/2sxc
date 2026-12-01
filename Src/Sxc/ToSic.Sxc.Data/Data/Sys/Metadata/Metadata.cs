@@ -59,8 +59,9 @@ internal partial class Metadata(IMetadata metadata, ICodeDataFactory cdf)
     internal GetAndConvertHelper GetHelper => field ??= new(this, Cdf, _propsRequired, childrenShouldBeDynamic: true, canDebug: this);
 
     [PrivateApi]
-    public IEntity? RootContentsForEqualityCheck => field
-        ??= (Entity as IEntityWrapper)?.RootContentsForEqualityCheck ?? Entity;
+    public IEntity? GetRootContentsForEqualityCheck() =>
+        _rootContentsForEqualityCheck
+            ??= (Entity as IEntityWrapper)?.GetRootContentsForEqualityCheck() ?? Entity;
 
     [PrivateApi]
     [field: AllowNull, MaybeNull]
@@ -72,6 +73,7 @@ internal partial class Metadata(IMetadata metadata, ICodeDataFactory cdf)
 
     IPropertyLookup IHasPropLookup.PropertyLookup => _propLookup ??= new(this, () => Debug);
     private PropLookupMetadata? _propLookup;
+    private IEntity? _rootContentsForEqualityCheck;
 
     [PrivateApi]
     [field: AllowNull, MaybeNull]

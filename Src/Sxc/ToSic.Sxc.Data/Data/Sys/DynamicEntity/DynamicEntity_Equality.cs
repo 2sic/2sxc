@@ -8,9 +8,11 @@ namespace ToSic.Sxc.Data.Sys;
 
 public partial class DynamicEntity: IEquatable<IEntityWrapper>
 {
+    private readonly IEntity? _rootContentsForEqualityCheck;
+
     [PrivateApi]
-    public IEntity? RootContentsForEqualityCheck { get; }
-    
+    public IEntity? GetRootContentsForEqualityCheck() => _rootContentsForEqualityCheck;
+
     [PrivateApi]
     public IEnumerable<IDecorator<IEntity>> Decorators { get; }
 
