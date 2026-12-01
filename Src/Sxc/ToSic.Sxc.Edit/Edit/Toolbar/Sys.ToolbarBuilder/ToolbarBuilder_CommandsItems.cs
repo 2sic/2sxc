@@ -7,31 +7,6 @@ namespace ToSic.Sxc.Edit.Toolbar.Sys.ToolbarBuilder;
 
 partial record ToolbarBuilder
 {
-    private (ToolbarRuleForEntity Rule, IToolbarBuilder Builder) AddEntityRule(
-        string verb, 
-        object? target,
-        ToolbarBuilderParams.CleanedParams pars,
-        string[]? propsSkip = null,
-        string[]? propsKeep = null,
-        string? contentType = null
-    )
-    {
-        ToolbarTargets.TargetCheck(target);
-        var command = new ToolbarRuleForEntity(
-            commandName: verb,
-            decoHelper: Services.ToolbarButtonHelper.Value,
-            target: target,
-            operation: pars.Operation,
-            ui: pars.Ui,
-            parameters: pars.Parameters,
-            contentType: contentType,
-            propsKeep: propsKeep,
-            propsSkip: propsSkip
-        );
-        var builder = this.AddInternal([command], methodName: verb);
-        return (command, builder);
-    }
-
     public IToolbarBuilder Delete(
         object? target = null,
         NoParamOrder npo = default,
@@ -46,8 +21,8 @@ partial record ToolbarBuilder
 
         var pars = this.PreCleanParams(tweak, defOp: defOp, operation: operation, ui: ui, uiMerge: "show=true", parameters: parameters);
 
-        return AddEntityRule(ActionNames.Delete, target, pars, 
-            propsKeep: [KeyTitle, KeyEntityId, KeyEntityGuid]).Builder;
+        return this.AddEntityRule(ActionNames.Delete, target, pars,
+            propsKeep: [KeyTitle, KeyEntityId, KeyEntityGuid]);
     }
 
     public IToolbarBuilder Edit(
@@ -60,7 +35,7 @@ partial record ToolbarBuilder
         string? operation = null)
     {
         var pars = this.PreCleanParams(tweak, defOp: OprAdd, operation: operation, ui: ui, parameters: parameters, prefill: prefill);
-        return AddEntityRule(ActionNames.Edit, target, pars, propsSkip: [KeyEntityGuid, KeyTitle, KeyPublished]).Builder;
+        return this.AddEntityRule(ActionNames.Edit, target, pars, propsSkip: [KeyEntityGuid, KeyTitle, KeyPublished]);
     }
 
     public IToolbarBuilder New(
@@ -81,12 +56,12 @@ partial record ToolbarBuilder
             ?? (contentType as Type)?.Name                  // contentType as .net Type
             ?? target as string;                            // fallback and oldest implementation, where the contentType was passed as target
 
-        return AddEntityRule(verb: ActionNames.New,
+        return this.AddEntityRule(verb: ActionNames.New,
             target: target,
             pars: pars,
             propsSkip: [KeyEntityGuid, KeyEntityId, KeyTitle, KeyPublished],
             contentType: contentTypeName
-        ).Builder;
+        );
     }
 
 
@@ -101,8 +76,8 @@ partial record ToolbarBuilder
     {
         var pars = this.PreCleanParams(tweak, defOp: OprAdd, operation: operation, ui: ui, parameters: parameters);
 
-        return AddEntityRule(ActionNames.Publish, target, pars,
-            propsKeep: [KeyEntityId, KeyPublished, KeyIndex, KeyUseModule]).Builder;
+        return this.AddEntityRule(ActionNames.Publish, target, pars,
+            propsKeep: [KeyEntityId, KeyPublished, KeyIndex, KeyUseModule]);
     }
 
 
@@ -124,27 +99,8 @@ partial record ToolbarBuilder
         // Note: DO NOT check the target, as here an IAsset is absolutely valid
         // TargetCheck(target);
 
-        var finalTypes = GetMetadataTypeNames(target, contentTypes);
-        var realContext = new ToolbarContextBuilder(Services, Log).TryBuild(target, context);
-
-        var mdsToAdd = finalTypes
-            .Select(ToolbarRuleBase (type) =>
-            {
-                var partsForThis = pars.Parts?.TryGetValue(type, out var p) == true
-                    ? p
-                    : pars;
-
-                return new ToolbarRuleMetadata(
-                    target: target,
-                    typeName: type,
-                    operation: partsForThis.Operation,
-                    decoHelper: Services.ToolbarButtonHelper.Value,
-                    ui: partsForThis.Ui,
-                    parameters: partsForThis.Parameters,
-                    context: realContext
-                );
-            })
-            .ToArray();
+        var mdsToAdd = new ToolbarMetadataBuilder(Log)
+            .GenerateRules(builder: this, target: target, contentTypes: contentTypes, context: context, pars: pars);
 
         return l.ReturnAsOk(this.AddInternal(mdsToAdd));
     }
@@ -163,8 +119,8 @@ partial record ToolbarBuilder
     {
         var pars = this.PreCleanParams(tweak, defOp: OprAdd, operation: operation, ui: ui, parameters: parameters, prefill: prefill);
 
-        return AddEntityRule(ActionNames.Copy, target, pars, propsKeep: [KeyEntityId, KeyContentType],
-            contentType: contentType).Builder;
+        return this.AddEntityRule(ActionNames.Copy, target, pars, propsKeep: [KeyEntityId, KeyContentType],
+            contentType: contentType);
     }
 
 
@@ -180,8 +136,7 @@ partial record ToolbarBuilder
     {
         var pars = this.PreCleanParams(tweak, defOp: OprAdd, operation: operation, ui: ui, parameters: parameters, filter: filter);
 
-        return AddEntityRule(ActionNames.Data, target, pars, propsKeep: [KeyContentType], contentType: target as string)
-            .Builder;
+        return this.AddEntityRule(ActionNames.Data, target, pars, propsKeep: [KeyContentType], contentType: target as string);
     }
         
 }

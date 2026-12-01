@@ -26,6 +26,6 @@ partial record ToolbarBuilder
             ? null
             : new TweakButton.TweakButton().Parameters(paramsToMergeIntoTweak);
         var pars = this.PreCleanParams(tweak, defOp: OprNone, tweakMixin: tweakMixin);
-        return AddEntityRule(verb, null, pars).Builder;
+        return this.AddEntityRule(verb, null, pars);
     }
 }

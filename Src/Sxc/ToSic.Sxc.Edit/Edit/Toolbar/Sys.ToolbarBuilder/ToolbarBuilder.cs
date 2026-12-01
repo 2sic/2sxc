@@ -56,6 +56,37 @@ public partial record ToolbarBuilder(ToolbarBuilderServices Services)
     #endregion
 
 
+
+    #region AsTag AsAttribute AsJson
+
+    public IToolbarBuilder AsTag(object? target = null) =>
+        As(ToolbarHtmlModes.Standalone).With(target: target);
+
+    public IToolbarBuilder AsAttributes(object? target = null) =>
+        As(ToolbarHtmlModes.OnTag).With(target: target);
+
+    public IToolbarBuilder AsJson(object? target = null) =>
+        As(ToolbarHtmlModes.Json).With(target: target);
+
+    /// <summary>
+    /// Sets the HTML rendering mode.
+    /// </summary>
+    /// <param name="mode">The HTML rendering mode.</param>
+    /// <returns>A toolbar builder configured with the specified HTML rendering mode.</returns>
+    private ToolbarBuilder As(string mode)
+        => this with { Configuration = Configuration with { HtmlMode = mode } };
+
+    /// <summary>
+    /// Helper for the AsTag, AsAttributes, AsJson methods to swap target if it was provided, otherwise just return the current instance
+    /// </summary>
+    private IToolbarBuilder With(object? target = default)
+        => target == null ? this : Parameters(target);
+
+    #endregion
+
+
+
+
     internal IToolbarBuilder Toolbar(
         string toolbarTemplate,
         object? target = default,

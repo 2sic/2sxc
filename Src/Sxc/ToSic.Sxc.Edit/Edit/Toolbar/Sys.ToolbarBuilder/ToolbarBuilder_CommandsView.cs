@@ -14,7 +14,7 @@ partial record ToolbarBuilder
         object? ui = null,
         object? parameters = null,
         string? operation = null
-    ) => AddAdminAction(ActionNames.Layout, npo, ui, parameters, operation, target, tweak);
+    ) => this.AddAdminAction(ActionNames.Layout, ui, parameters, operation, target, tweak);
 
 
     public IToolbarBuilder Code(
@@ -30,12 +30,12 @@ partial record ToolbarBuilder
         if (tweak == null)
         {
             var paramsWithCode = new ObjectToUrl().SerializeWithChild(parameters, (target as string).HasValue() ? "call=" + target : "", "");
-            return AddAdminAction(ActionNames.Code, npo, ui, paramsWithCode, operation, target, tweak);
+            return this.AddAdminAction(ActionNames.Code, ui, paramsWithCode, operation, target, tweak);
         }
 
         // if we have a tweak, we must place the call into that to avoid an error that parameters & tweak are provided
         ITweakButton ReTweak(ITweakButton _) => tweak(new TweakButton.TweakButton().Parameters("call", target?.ToString()));
-        return AddAdminAction(ActionNames.Code, npo, ui, parameters, operation, target, ReTweak);
+        return this.AddAdminAction(ActionNames.Code, ui, parameters, operation, target, ReTweak);
     }
 
 
@@ -49,7 +49,7 @@ partial record ToolbarBuilder
     )
     {
         var pars = this.PreCleanParams(tweak, defOp: OprAdd, operation: operation, ui: ui, parameters: parameters);
-        return AddEntityRule(ActionNames.Fields, target, pars, propsKeep: [KeyContentType], contentType: target as string).Builder;
+        return this.AddEntityRule(ActionNames.Fields, target, pars, propsKeep: [KeyContentType], contentType: target as string);
     }
 
 
@@ -60,7 +60,7 @@ partial record ToolbarBuilder
         object? ui = null,
         object? parameters = null,
         string? operation = null
-    ) => AddAdminAction(ActionNames.Template, npo, ui, parameters, operation, target, tweak);
+    ) => this.AddAdminAction(ActionNames.Template, ui, parameters, operation, target, tweak);
 
     public IToolbarBuilder Query(
         object? target = null,
@@ -69,7 +69,7 @@ partial record ToolbarBuilder
         object? ui = null,
         object? parameters = null,
         string? operation = null
-    ) => AddAdminAction(ActionNames.Query, npo, ui, parameters, operation, target, tweak);
+    ) => this.AddAdminAction(ActionNames.Query, ui, parameters, operation, target, tweak);
 
     public IToolbarBuilder View(
         object? target = null,
@@ -78,7 +78,7 @@ partial record ToolbarBuilder
         object? ui = null,
         object? parameters = null,
         string? operation = null
-    ) => AddAdminAction(ActionNames.View, npo, ui, parameters, operation, target, tweak);
+    ) => this.AddAdminAction(ActionNames.View, ui, parameters, operation, target, tweak);
 
     public IToolbarBuilder Edition(
         NoParamOrder npo = default,
@@ -87,6 +87,6 @@ partial record ToolbarBuilder
     )
     {
         var paramsMergeInTweak = editions == default ? null : new { editions };
-        return AddAdminAction(ActionNames.Edition, npo, null, paramsMergeInTweak, null, null, tweak);
+        return this.AddAdminAction(ActionNames.Edition, null, paramsMergeInTweak, null, null, tweak);
     }
 }
