@@ -3,7 +3,6 @@ using ToSic.Eav.DataSource;
 using ToSic.Eav.LookUp.Sys.Engines;
 using ToSic.Sxc.Adam;
 using ToSic.Sxc.Backend.Adam;
-using ToSic.Sxc.Blocks.Sys;
 using ToSic.Sxc.Code;
 using ToSic.Sxc.Code.Sys;
 using ToSic.Sxc.Code.Sys.CodeApi;
@@ -25,7 +24,7 @@ namespace ToSic.Sxc.Dnn;
 [InternalApi_DoNotUse_MayChangeWithoutNotice("This was the official base class before v12. Try to move away from it, go to the latest base class on Custom.Hybrid.ApiTyped")]
 [DnnLogExceptions]
 [Obsolete("This will continue to work, but you should use the Custom.Hybrid.ApiTyped instead.")]
-[DefaultToNewtonsoftForHttpJson]
+[ConfigureJsonOnlyResponse, DefaultToNewtonsoftForHttpJson]
 [ShowApiWhenReleased(ShowApiMode.Never)]
 public abstract class ApiController : DnnSxcCustomControllerBase,
     IHasDnn,

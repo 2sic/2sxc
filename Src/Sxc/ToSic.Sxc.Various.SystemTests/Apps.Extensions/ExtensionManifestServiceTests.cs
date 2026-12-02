@@ -1,0 +1,251 @@
+using System.Text;
+using System.Text.Json;
+using ToSic.Eav.Apps.Sys.Extensions;
+using static Tests.ToSic.ToSxc.WebApi.Extensions.FolderConstantsTac;
+
+// ReSharper disable once CheckNamespace
+namespace ToSic.Sxc.WebApi.Tests.Extensions;
+
+/// <summary>
+/// Unit tests for ExtensionManifestService serialization behavior
+/// </summary>
+public class ExtensionManifestServiceTests : IDisposable
+{
+    private readonly string _tempDir;
+    private readonly ExtensionManifestService _service;
+
+    public ExtensionManifestServiceTests()
+    {
+        _tempDir = Path.Combine(Path.GetTempPath(), "extension-manifest-tests", Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(_tempDir);
+        _service = new ExtensionManifestService();
+    }
+
+    public void Dispose()
+    {
+        try { Directory.Delete(_tempDir, recursive: true); } catch { /* Ignore cleanup errors */ }
+    }
+
+    #region JsonElement Serialization Tests
+
+    [Fact]
+    public void LoadManifest_JsonElements_CanBeSerializedWithoutError()
+    {
+        // Arrange
+        var manifestDir = Path.Combine(_tempDir, "test-extension");
+        var dataDir = Path.Combine(manifestDir, DataFolderProtected);
+        Directory.CreateDirectory(dataDir);
+
+        var manifestPath = Path.Combine(dataDir, AppExtensionJsonFile);
+        var manifestJson = @"{
+            ""name"": ""string-font-icon"",
+            ""inputFieldAssets"": {
+                ""default"": ""index.js""
+            },
+            ""version"": ""1.0.0"",
+            ""dataBundles"": [""bundle-guid-1"", ""bundle-guid-2""],
+            ""releases"": [
+                {
+                    ""version"": ""1.0.0"",
+                    ""breaking"": false,
+                    ""notes"": ""Initial release""
+                }
+            ]
+        }";
+        File.WriteAllText(manifestPath, manifestJson, new UTF8Encoding(false));
+
+        // Act
+        var manifest = _service.LoadManifestTac(new FileInfo(manifestPath));
+        
+        // Assert - should not throw when serializing
+        NotNull(manifest);
+        var exception = Record.Exception(() =>
+        {
+            var serialized = JsonSerializer.Serialize(manifest, new JsonSerializerOptions { WriteIndented = true });
+            NotEmpty(serialized);
+        });
+        
+        Null(exception);
+    }
+
+    [Fact]
+    public void LoadManifest_ComplexJsonElements_PreserveStructure()
+    {
+        // Arrange
+        var manifestDir = Path.Combine(_tempDir, "complex-extension");
+        var dataDir = Path.Combine(manifestDir, DataFolderProtected);
+        Directory.CreateDirectory(dataDir);
+
+        var manifestPath = Path.Combine(dataDir, AppExtensionJsonFile);
+        var manifestJson = @"{
+            // Comment to verify comment-tolerant parsing
+            ""name"": ""string-wysiwyg"",
+            ""inputFieldAssets"": [
+                ""styles.css"",
+                ""editor.js"",
+                ""config.json""
+            ],
+            ""version"": ""2.5.1"",
+            ""editionsSupported"": true,
+            ""dataBundles"": [
+                {
+                    ""guid"": ""abc-123"",
+                    ""name"": ""Template Data"",
+                    ""type"": ""ContentType""
+                }
+            ],
+            ""releases"": [
+                {
+                    ""version"": ""2.5.1"",
+                    ""breaking"": true,
+                    ""notes"": ""Major refactor""
+                },
+                {
+                    ""version"": ""2.0.0"",
+                    ""breaking"": false,
+                    ""notes"": ""Stable release""
+                }
+            ]
+        }";
+        File.WriteAllText(manifestPath, manifestJson, new UTF8Encoding(false));
+
+        // Act
+        var manifest = _service.LoadManifestTac(new FileInfo(manifestPath));
+        
+        // Assert
+        NotNull(manifest);
+        Equal("string-wysiwyg", manifest.Name);
+        Equal("2.5.1", manifest.Version);
+        True(manifest.EditionsSupported);
+        
+        // Verify JsonElements can be accessed and re-serialized
+        var serialized = JsonSerializer.Serialize(manifest);
+        Contains("string-wysiwyg", serialized);
+        Contains("2.5.1", serialized);
+    }
+
+    [Fact]
+    public void LoadManifest_MultipleLoads_ProduceIndependentManifests()
+    {
+        // Arrange
+        var manifestDir = Path.Combine(_tempDir, "multi-load-test");
+        var dataDir = Path.Combine(manifestDir, DataFolderProtected);
+        Directory.CreateDirectory(dataDir);
+
+        var manifestPath = Path.Combine(dataDir, AppExtensionJsonFile);
+        var manifestJson = @"{
+            ""name"": ""string-test"",
+            ""version"": ""1.0.0"",
+            ""inputFieldAssets"": { ""js"": ""main.js"" }
+        }";
+        File.WriteAllText(manifestPath, manifestJson, new UTF8Encoding(false));
+
+        // Act - load the same manifest twice
+        var manifest1 = _service.LoadManifestTac(new FileInfo(manifestPath));
+        var manifest2 = _service.LoadManifestTac(new FileInfo(manifestPath));
+        
+        // Assert - both should serialize independently without errors
+        NotNull(manifest1);
+        NotNull(manifest2);
+        
+        var json1 = JsonSerializer.Serialize(manifest1);
+        var json2 = JsonSerializer.Serialize(manifest2);
+        
+        NotEmpty(json1);
+        NotEmpty(json2);
+        Contains("string-test", json1);
+        Contains("string-test", json2);
+    }
+
+    [Fact]
+    public void LoadManifest_EmptyJsonElements_HandleCorrectly()
+    {
+        // Arrange
+        var manifestDir = Path.Combine(_tempDir, "minimal-extension");
+        var dataDir = Path.Combine(manifestDir, DataFolderProtected);
+        Directory.CreateDirectory(dataDir);
+
+        var manifestPath = Path.Combine(dataDir, AppExtensionJsonFile);
+        var manifestJson = @"{
+            ""name"": ""string-minimal"",
+            ""version"": ""1.0.0""
+        }";
+        File.WriteAllText(manifestPath, manifestJson, new UTF8Encoding(false));
+
+        // Act
+        var manifest = _service.LoadManifestTac(new FileInfo(manifestPath));
+        
+        // Assert - should handle undefined/missing JsonElements
+        NotNull(manifest);
+        var serialized = JsonSerializer.Serialize(manifest);
+        NotEmpty(serialized);
+    }
+
+    #endregion
+
+    #region Load Basic Tests
+
+    [Fact]
+    public void LoadManifest_ValidFile_ReturnsManifest()
+    {
+        // Arrange
+        var manifestDir = Path.Combine(_tempDir, "valid-extension");
+        var dataDir = Path.Combine(manifestDir, DataFolderProtected);
+        Directory.CreateDirectory(dataDir);
+
+        var manifestPath = Path.Combine(dataDir, AppExtensionJsonFile);
+        var manifestJson = @"{
+            ""name"": ""string-font-icon"",
+            ""version"": ""1.2.3"",
+            ""editionsSupported"": true
+        }";
+        File.WriteAllText(manifestPath, manifestJson, new UTF8Encoding(false));
+
+        // Act
+        var result = _service.LoadManifestTac(new FileInfo(manifestPath));
+
+        // Assert
+        NotNull(result);
+        Equal("string-font-icon", result.Name);
+        Equal("1.2.3", result.Version);
+        True(result.EditionsSupported);
+    }
+
+    [Fact]
+    public void LoadManifest_EmptyFile_ReturnsNull()
+    {
+        // Arrange
+        var manifestDir = Path.Combine(_tempDir, "empty-extension");
+        var dataDir = Path.Combine(manifestDir, DataFolderProtected);
+        Directory.CreateDirectory(dataDir);
+
+        var manifestPath = Path.Combine(dataDir, AppExtensionJsonFile);
+        File.WriteAllText(manifestPath, "", new UTF8Encoding(false));
+
+        // Act
+        var result = _service.LoadManifestTac(new FileInfo(manifestPath));
+
+        // Assert
+        Null(result);
+    }
+
+    [Fact]
+    public void LoadManifest_InvalidJson_ReturnsNull()
+    {
+        // Arrange
+        var manifestDir = Path.Combine(_tempDir, "invalid-extension");
+        var dataDir = Path.Combine(manifestDir, DataFolderProtected);
+        Directory.CreateDirectory(dataDir);
+
+        var manifestPath = Path.Combine(dataDir, AppExtensionJsonFile);
+        File.WriteAllText(manifestPath, "{ invalid json }", new UTF8Encoding(false));
+
+        // Act
+        var result = _service.LoadManifestTac(new FileInfo(manifestPath));
+
+        // Assert
+        Null(result);
+    }
+
+    #endregion
+}

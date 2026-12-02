@@ -25,12 +25,12 @@ internal class FilterValueProcessor : IUrlParameterInGroupOperation
 
         var ids = enumerable
             .Cast<object>()
-            .Select(o =>
+            .Select(o => o switch
             {
-                if (o is string str) return str;
-                if (o.IsNumeric()) return o.ToString();
-                if (o is ICanBeEntity oEnt) return oEnt.Entity.EntityId.ToString();
-                return null;
+                string str => str,
+                ICanBeEntity oEnt => oEnt.Entity.EntityId.ToString(),
+                not null when o.IsNumeric() => o.ToString(),
+                _ => null
             })
             .OfType<string>()
             .ToArray();

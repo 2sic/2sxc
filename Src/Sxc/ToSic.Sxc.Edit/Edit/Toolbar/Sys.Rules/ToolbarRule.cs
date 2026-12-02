@@ -42,7 +42,7 @@ internal abstract class ToolbarRule: ToolbarRuleBase
     public string Ui { get; }
 
     public virtual string GeneratedCommandParams()
-        => UrlParts.ConnectParameters(Context.ToRuleString());
+        => UrlParts.ConnectParameters(Context?.ToRuleString());
 
     public virtual string GeneratedUiParams() => "";
 

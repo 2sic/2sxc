@@ -60,7 +60,7 @@ public partial class DynamicEntity : DynamicObject, IDynamicEntity, IHasMetadata
         _propsRequired = propsRequired;
         Entity = entity;
         var entAsWrapper = Entity as IEntityWrapper;
-        RootContentsForEqualityCheck = entAsWrapper?.RootContentsForEqualityCheck ?? Entity;
+        _rootContentsForEqualityCheck = entAsWrapper?.GetRootContentsForEqualityCheck() ?? Entity;
         Decorators = entAsWrapper?.Decorators ?? [];
     }
 

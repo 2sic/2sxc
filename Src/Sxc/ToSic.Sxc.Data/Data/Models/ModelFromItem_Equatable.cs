@@ -18,9 +18,9 @@ partial class ModelFromItem : IMultiWrapper<IEntity>, IEquatable<ITypedItem>
     public override int GetHashCode()
         => MultiWrapperEquality.GetWrappedHashCode(this);
 
-    IEntity? IMultiWrapper<IEntity>.RootContentsForEqualityCheck
-        => (_item as IMultiWrapper<IEntity>)?.RootContentsForEqualityCheck
-           ?? _item?.Entity;
+    IEntity? IMultiWrapper<IEntity>.GetRootContentsForEqualityCheck() =>
+        (_item as IMultiWrapper<IEntity>)?.GetRootContentsForEqualityCheck()
+        ?? _item?.Entity;
 
     /// <summary>
     /// Ensure that the equality check is done correctly.

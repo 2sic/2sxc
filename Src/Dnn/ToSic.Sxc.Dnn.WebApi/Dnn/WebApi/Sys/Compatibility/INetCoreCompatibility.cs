@@ -4,50 +4,50 @@
 public interface INetCoreCompatibility
 {
     /// <inheritdoc cref="WebApiCoreShim.Ok()"/>
-    dynamic Ok();
+    object Ok();
 
     /// <inheritdoc cref="WebApiCoreShim.Ok(object)"/>
-    dynamic Ok(object value);
+    object Ok(object value);
 
     /// <inheritdoc cref="WebApiCoreShim.NoContent()"/>
-    dynamic NoContent();
+    object NoContent();
 
     /// <inheritdoc cref="WebApiCoreShim.Redirect"/>
-    dynamic Redirect(string url);
+    object Redirect(string url);
 
     /// <inheritdoc cref="WebApiCoreShim.RedirectPermanent"/>
-    dynamic RedirectPermanent(string url);
+    object RedirectPermanent(string url);
 
     /// <inheritdoc cref="WebApiCoreShim.StatusCode(int)"/>
-    dynamic StatusCode(int statusCode);
+    object StatusCode(int statusCode);
 
     /// <inheritdoc cref="WebApiCoreShim.StatusCode(int, object)"/>
-    dynamic StatusCode(int statusCode, object value);
+    object StatusCode(int statusCode, object value);
 
     /// <inheritdoc cref="WebApiCoreShim.Unauthorized()"/>
-    dynamic Unauthorized();
+    object Unauthorized();
 
     /// <inheritdoc cref="WebApiCoreShim.Unauthorized(object)"/>
-    dynamic Unauthorized(object value);
+    object Unauthorized(object value);
 
     /// <inheritdoc cref="WebApiCoreShim.NotFound()"/>
-    dynamic NotFound();
+    object NotFound();
 
     /// <inheritdoc cref="WebApiCoreShim.NotFound(object)"/>
-    dynamic NotFound(object value);
+    object NotFound(object value);
 
     /// <inheritdoc cref="WebApiCoreShim.BadRequest()"/>
-    dynamic BadRequest();
+    object BadRequest();
 
     /// <inheritdoc cref="WebApiCoreShim.Conflict()"/>
-    dynamic Conflict();
+    object Conflict();
 
     /// <inheritdoc cref="WebApiCoreShim.Conflict(object)"/>
-    dynamic Conflict(object error);
+    object Conflict(object error);
 
     /// <inheritdoc cref="WebApiCoreShim.Accepted()"/>
-    dynamic Accepted();
+    object Accepted();
 
     /// <inheritdoc cref="WebApiCoreShim.Forbid()"/>
-    dynamic Forbid();
+    object Forbid();
 }

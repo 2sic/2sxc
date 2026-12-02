@@ -8,7 +8,9 @@ using ToSic.Sys.Wrappers;
 
 namespace ToSic.Sxc.Dnn.Run;
 
-internal class DnnEnvironmentPermission() : ServiceWithSetup<EnvironmentPermissionOptions>(DnnConstants.LogName), IEnvironmentPermission
+internal class DnnEnvironmentPermission()
+    : ServiceWithSetup<EnvironmentPermissionOptions>(DnnConstants.LogName),
+        IEnvironmentPermission
 {
     public string CustomPermissionKey = ""; // "CONTENT";
 
@@ -50,28 +52,38 @@ internal class DnnEnvironmentPermission() : ServiceWithSetup<EnvironmentPermissi
         // check within module context
         if (Module != null)
         {
-            // TODO: STV WHERE DOES THE MODULE COME FROM?
-            // IT APPEARS THAT IT'S MISSING IN NORMAL REST CALLS
             var result = ModulePermissionController.HasModuleAccess(sal, CustomPermissionKey, Module);
             return l.Return(result, $"module: {result}");
         }
 
-        l.A("trying to check permission " + fullPrefix + ", but don't have module in context");
+        l.A($"trying to check permission {fullPrefix}, but don't have module in context");
         return l.ReturnFalse("can't verify: false");
     }
 
     private bool UserIsModuleAdmin()
     {
         var l = Log.Fn<bool>();
-        return l.ReturnAsOk(Module != null && ModulePermissionController.CanAdminModule(Module));
+
+        // If no module context, only check if user is content-admin on the whole site, otherwise return false
+        if (Module == null)
+            return MyOptions.User.IsContentAdmin
+                ? l.ReturnTrue("no module, but user is content-admin")
+                : l.ReturnFalse("no module, user is not content-admin");
+
+        var canAdminModule = ModulePermissionController.CanAdminModule(Module);
+        return l.Return(canAdminModule, $"canAdminModule: {canAdminModule}");
     }
  
 
     private bool UserIsModuleEditor()
     {
         var l = Log.Fn<bool>();
+
+        // If no module context, only check if user is content-editor on the whole site, otherwise return false
         if (Module == null)
-            return l.ReturnFalse("no module");
+            return MyOptions.User.IsContentEditor
+                ? l.ReturnTrue("no module, but user is content-editor")
+                : l.ReturnFalse("no module, user is not content-editor");
 
         // This seems to throw errors during search :(
         try
@@ -82,7 +94,7 @@ internal class DnnEnvironmentPermission() : ServiceWithSetup<EnvironmentPermissi
 
             var isEditor = ModulePermissionController.HasModuleAccess(SecurityAccessLevel.Edit, "", Module)
                            || ModulePermissionController.CanEditModuleContent(Module);
-            return l.ReturnAndLog(isEditor);
+            return l.Return(isEditor, $"isEditor: {isEditor}");
         }
         catch (Exception e)
         {

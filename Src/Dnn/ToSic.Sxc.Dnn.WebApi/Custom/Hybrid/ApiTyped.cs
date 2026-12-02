@@ -15,12 +15,14 @@ using ToSic.Sxc.Context;
 using ToSic.Sxc.Data;
 using ToSic.Sxc.Dnn.WebApi.Sys;
 using ToSic.Sxc.Dnn.WebApi.Sys.Compatibility;
+using ToSic.Sxc.Dnn.WebApi.Sys.HttpJson;
 using ToSic.Sxc.Services;
 using ToSic.Sxc.Services.Sys;
 
 
-// ReSharper disable once CheckNamespace
+#pragma warning disable IDE0130
 namespace Custom.Hybrid;
+#pragma warning restore IDE0130
 
 /// <summary>
 /// Base class for v16 [Typed](xref:NetCode.TypedCode.Index) WebAPI files.
@@ -34,8 +36,7 @@ namespace Custom.Hybrid;
 /// </remarks>
 [PublicApi]
 [DnnLogExceptions]
-//[DefaultToNewtonsoftForHttpJson] - // !!! v16 should now default to normal
-[JsonFormatter]
+[ConfigureJsonOnlyResponse, JsonFormatter] // ApiTyped must default to System.Text.Json
 public abstract class ApiTyped: DnnSxcCustomControllerBase, IHasCodeLog, IDynamicWebApi, ITypedCode16, IGetCodePath
 {
     #region Setup

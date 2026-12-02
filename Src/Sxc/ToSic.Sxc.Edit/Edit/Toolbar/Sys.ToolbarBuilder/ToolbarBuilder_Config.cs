@@ -7,7 +7,7 @@ namespace ToSic.Sxc.Edit.Toolbar.Sys.ToolbarBuilder;
 partial record ToolbarBuilder
 {
     public IToolbarBuilder More(NoParamOrder npo = default, object? ui = default)
-        => this.AddInternal([new ToolbarRuleCustom(ActionNames.More, ui: PrepareUi(ui))]);
+        => this.AddInternal([new ToolbarRuleCustom(ActionNames.More, ui: Services.Utils.PrepareUi(ui: ui, group: Configuration?.Group))]);
 
     public IToolbarBuilder For(object target)
         => Parameters(target);
@@ -27,17 +27,18 @@ partial record ToolbarBuilder
         IEnumerable<string>? roleNames = default,
         IEnumerable<string>? denyRoleNames = default)
     {
+        // If nothing set, exit early
         if (everyone == null && roleNames == null && denyRoleNames == null)
             return this;
 
+        // Update various values if they have been provided
         var config = Configuration;
-
-        if (everyone != null)
-            config = config with { ShowForEveryone = everyone };
-        if (roleNames != null)
-            config = config with { ShowForRoles = roleNames.ToList() };
-        if (denyRoleNames != null)
-            config = config with { ShowDenyRoles = denyRoleNames.ToList() };
+        config = config with
+        {
+            ShowForEveryone = everyone ?? config.ShowForEveryone,
+            ShowForRoles = roleNames != null ? [.. roleNames] : config.ShowForRoles,
+            ShowDenyRoles = denyRoleNames != null ? [.. denyRoleNames] : config.ShowDenyRoles,
+        };
 
         return this with { Configuration = config };
     }
@@ -60,6 +61,4 @@ partial record ToolbarBuilder
             : (this with { Configuration = Configuration with { Group = name } })
             .AddInternal([new ToolbarRuleGeneric($"+group={name}")]);
     }
-
-    //public const string custom = "custom";
 }

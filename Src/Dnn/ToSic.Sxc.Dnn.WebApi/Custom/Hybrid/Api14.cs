@@ -2,7 +2,6 @@
 using ToSic.Eav.DataSource;
 using ToSic.Eav.LookUp.Sys.Engines;
 using ToSic.Sxc.Adam;
-using ToSic.Sxc.Apps;
 using ToSic.Sxc.Backend.Adam;
 using ToSic.Sxc.Code;
 using ToSic.Sxc.Code.Sys;
@@ -15,9 +14,9 @@ using ToSic.Sxc.Dnn.WebApi.Sys.HttpJson;
 using ToSic.Sxc.Services;
 using ToSic.Sxc.Services.Sys;
 
-
-// ReSharper disable once CheckNamespace
+#pragma warning disable IDE0130
 namespace Custom.Hybrid;
+#pragma warning restore IDE0130
 
 /// <summary>
 /// Base class for v14 Dynamic WebAPI files.
@@ -29,7 +28,7 @@ namespace Custom.Hybrid;
 /// </remarks>
 [PublicApi]
 [DnnLogExceptions]
-[DefaultToNewtonsoftForHttpJson]
+[ConfigureJsonOnlyResponse, DefaultToNewtonsoftForHttpJson]
 public abstract partial class Api14(string logSuffix) : DnnSxcCustomControllerBase(logSuffix),
     IDynamicCode14<object, ServiceKit14>, IHasCodeLog, IDynamicWebApi, IDynamicCode12, ICreateInstance
 {

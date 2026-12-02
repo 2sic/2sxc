@@ -94,7 +94,8 @@ internal class TypedItemOfEntity(IEntity entity, ICodeDataFactory cdf, bool prop
 
     IEnumerable<IDecorator<IEntity>> IHasDecorators<IEntity>.Decorators => (Entity as IEntityWrapper)?.Decorators ?? [];
 
-    IEntity IMultiWrapper<IEntity>.RootContentsForEqualityCheck => (Entity as IEntityWrapper)?.RootContentsForEqualityCheck ?? Entity;
+    IEntity IMultiWrapper<IEntity>.GetRootContentsForEqualityCheck() =>
+        (Entity as IEntityWrapper)?.GetRootContentsForEqualityCheck() ?? Entity;
 
     #endregion
 

@@ -2,57 +2,64 @@
 using ToSic.Eav.Apps.Views.Sys;
 using ToSic.Eav.DataSource.Sys.Errors;
 using ToSic.Sxc.Blocks.Sys;
-using ToSic.Sxc.Blocks.Sys.Views;
 
 namespace ToSic.Sxc.DataSources;
 
 partial class CmsBlock
 {
-    private ResultOrError<(BlockConfiguration BlockConfiguration, IView View)> ConfigAndViewOrErrors
-        => field ??= new Func<ResultOrError<(BlockConfiguration BlockConfiguration, IView View)>>(() =>
-        {
-            var config = LoadBlockConfiguration();
-            if (!config.IsOk)
-                return new ResultOrError<(BlockConfiguration BlockConfiguration, IView view)>(false, default,
-                    config.ErrorsSafe());
+    private record ConfigAndView(BlockConfiguration BlockConfiguration, IView View);
 
-            var view = OverrideView ?? config.Result.View;
-            if (view == null)
-                return new ResultOrError<(BlockConfiguration BlockConfiguration, IView view)>(false, default,
-                    Error.Create(title: "CmsBlock View Missing",
-                        message: "Cannot find View configuration of current CmsBlock"));
+    private ResultOrError<ConfigAndView> ConfigAndViewOrErrors => field
+        ??= LoadConfigAndViewOrErrors();
+
+    /// <summary>
+    /// Load configuration and view information.
+    /// </summary>
+    /// <returns></returns>
+    private ResultOrError<ConfigAndView> LoadConfigAndViewOrErrors()
+    {
+        var config = LoadBlockConfiguration();
+        if (!config.IsOk)
+            return new(false, default, config.ErrorsSafe());
+
+        var view = config.Result.View;
+        return view == null
+            // problem, no view
+            ? new(false, default, Error.Create(title: "CmsBlock View Missing",
+                message: "Cannot find View configuration of current CmsBlock"))
             // all ok 
-            return new ResultOrError<(BlockConfiguration BlockConfiguration, IView view)>(true, (config.Result, view));
-        })();
+            : new(true, new(config.Result, view));
+    }
 
+    /// <summary>
+    /// Load block configuration - from context or from module definition.
+    /// </summary>
+    /// <returns></returns>
     private ResultOrError<BlockConfiguration> LoadBlockConfiguration()
     {
         var l = Log.Fn<ResultOrError<BlockConfiguration>>();
-        if (UseSxcInstanceContentGroup)
-            return l.Return(new(true, Block.Configuration), "need content-group, will use from Sxc Instance ContentGroup");
 
-        // If we don't have a context, then look it up based on the InstanceId
+        // Case 1: Check if the context injected a block specs
+        if (blockCtx.ValueOptional is { } block)
+            return l.Return(new(true, block.Configuration),"will use from ContentGroup from context");
+
+        // Case 2: If we don't have a context, then look it up based on the Module Information
         l.A("need content-group, will construct as cannot use context");
-        Configuration.Parse();
-        if (!ModuleId.HasValue)
-            return l.Return(new(false, null,
-                Error.Create(title: $"{nameof(CmsBlock)} cannot find Block Configuration",
-                    message: $"Neither InstanceContext nor {nameof(ModuleId)} found")), "Error, no module-id");
+        if (ModuleId is not { } mid)
+            return l.Return(new(false, null, Error.Create(
+                    title: $"{nameof(CmsBlock)} cannot find Block Configuration",
+                    message: $"Neither InstanceContext nor {nameof(ModuleId)} found")),
+                message: "Error, no module-id");
 
-        var container = _services.ModuleLazy.Value.Get(ModuleId.Value);
-        // container.Init(ModuleId.Value);
-        var blockId = container.BlockIdentifier;
-        var ctx = _services.AppCtxSvc.Value.ContextNew(this.PureIdentity());
-        var blockConfig = _services.AppBlocks.New(ctx).GetOrGeneratePreviewConfig(blockId);
+        // Find block identifier
+        // todo: API says BlockIdentifier could be null,
+        // but it's unclear if this could really ever be null.
+        // We must wait for Oqtane module factory to complete, then we can clean up the API and remove the "!"
+        var blockId = moduleFactory.Value.Get(mid).BlockIdentifier!;
+
+        // Generate config based on the block identifier
+        var blockConfig = workBlocks.New(this.PureIdentity())
+            .GetOrGeneratePreviewConfig(blockId);
         return l.Return(new(true, blockConfig), "ok");
     }
-
-
-    /// <summary>
-    /// This allows external settings to override the view given by the configuration. This is used to temporarily use an alternate view.
-    /// For example, when previewing a different template. 
-    /// </summary>
-    public IView? OverrideView { get; set; }
-
-
 }
