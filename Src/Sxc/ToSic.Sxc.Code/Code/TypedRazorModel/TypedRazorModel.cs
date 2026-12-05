@@ -101,12 +101,73 @@ internal class TypedRazorModel(CompileCodeHelperSpecs helperSpecs, IDictionary<s
     public dynamic? Code(string name, NoParamOrder npo = default, object? fallback = default, bool? required = default)
         => GetInternal(name: name, fallback: fallback, fallbackAsObj: fallback, required: required);
 
+    #region GetObject (new v23)
+
+    public T? Get<T>(NoParamOrder npo = default, bool? required = default) where T : class
+    {
+        if (_paramsDictionary.Values
+                .FirstOrDefault(pair => pair?.GetType() == typeof(T)) is T found)
+            return found;
+
+        if (required != true)
+            return null;
+
+        var typeName = typeof(T).Name;
+        var callPrefix = $"MyModel.{nameof(Get)}<{typeName}>";
+        var callReqName = $"{callPrefix}(\"someName\")";
+        var callReqNull = $"{callPrefix}()";
+        var callReqTrue = $"{callPrefix}(required: true)";
+        var callReqFalse = $"{callPrefix}(required: false)";
+        throw new ArgumentException($$"""
+                                      Tried to get value with {{(required == true ? callReqTrue : callReqNull)}} but required value of type '{{typeName}}' is missing. 
+                                      Either change the calling Html.Partial("{{helperSpecs.CodeFileName}}", { theServiceYouWant, ... } ),
+                                      or use {{callReqFalse}} to make it return null,
+                                      or use {{callReqName}} to get it by name.
+                                      """, nameof(T));
+    }
+
+    #endregion
+
     #region GetService (new v23)
 
     public TService? GetService<TService>(string? name = default, NoParamOrder npo = default, bool? required = default) where TService : class
-        => GetServiceInternal<TService>(name, required);
+    {
+        if (name.HasValue())
+            return GetInternal<TService>(name, fallback: null!, fallbackAsObj: null, required: required);
 
-    private T? GetServiceInternal<T>(string? name, bool? required, [CallerMemberName] string? method = default) where T : class
+        if (_paramsDictionary.Values
+                .FirstOrDefault(pair => pair?.GetType() == typeof(TService)) is TService found)
+            return found;
+
+        switch (required)
+        {
+            case false:
+                return null;
+            case null:
+                return helperSpecs.ExCtx.GetService<TService>(reuse: true);
+        }
+
+        var typeName = typeof(TService).Name;
+        var callPrefix = $"MyModel.{nameof(GetService)}<{typeName}>";
+        var callReqNull = name.HasValue()
+            ? $"{callPrefix}(\"{name}\")"
+            : $"{callPrefix}()";
+        var callReqTrue = name.HasValue()
+            ? $"{callPrefix}(\"{name}\", required: true)"
+            : $"{callPrefix}(required: true)";
+        var callReqFalse = name.HasValue()
+            ? $"{callPrefix}(\"{name}\", required: false)"
+            : $"{callPrefix}(required: false)";
+        throw new ArgumentException($$"""
+                                      Tried to get value with {{callReqTrue}} but required value of type '{{typeName}}' is missing. 
+                                      Either change the calling Html.Partial("{{helperSpecs.CodeFileName}}", { theServiceYouWant, ... } ),
+                                      user {{callReqNull}} to get it automatically if not found
+                                      or use {{callReqFalse}} to make it return null.
+                                      """, nameof(TService));
+
+    }
+
+    private T? GetServiceInternal<T>(string? name, bool? required, bool autoGetService, [CallerMemberName] string? method = default) where T : class
     {
         if (name.HasValue())
             return GetInternal<T>(name, fallback: null!, fallbackAsObj: null, required: required, method: method);
@@ -119,7 +180,7 @@ internal class TypedRazorModel(CompileCodeHelperSpecs helperSpecs, IDictionary<s
         {
             case false:
                 return null;
-            case null:
+            case null when autoGetService:
                 return helperSpecs.ExCtx.GetService<T>(reuse: true);
         }
 

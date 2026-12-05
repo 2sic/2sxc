@@ -382,4 +382,7 @@ public interface ITypedRazorModel: IHasKeys
 
     [PrivateApi("WIP v23")]
     TService? GetService<TService>(string? name = default, NoParamOrder npo = default, bool? required = default) where TService : class;
+
+    [PrivateApi("WIP v23")]
+    T? Get<T>(NoParamOrder npo = default, bool? required = default) where T : class;
 }
