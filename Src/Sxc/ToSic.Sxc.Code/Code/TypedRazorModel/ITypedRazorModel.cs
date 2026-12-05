@@ -380,4 +380,6 @@ public interface ITypedRazorModel: IHasKeys
 
     #endregion
 
+    [PrivateApi("WIP v23")]
+    TService? GetService<TService>(string? name = default, NoParamOrder npo = default, bool? required = default) where TService : class;
 }
