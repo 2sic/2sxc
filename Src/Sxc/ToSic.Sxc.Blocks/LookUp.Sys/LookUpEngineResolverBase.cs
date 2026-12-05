@@ -75,7 +75,7 @@ public abstract class LookUpEngineResolverBase(LazySvc<IEnumerable<ILookUp>> bui
     /// - Form (Dnn only)
     /// </summary>
     /// <returns></returns>
-    protected List<ILookUp> AddHttpAndDiSources(/*LookUpEngine existingList,*/ List<ILookUp> sources)
+    protected List<ILookUp> AddHttpAndDiSources(List<ILookUp> sources)
     {
         sources ??= [];
         var l = Log.Fn<List<ILookUp>>($"provider: {sources.Count}");
@@ -88,7 +88,6 @@ public abstract class LookUpEngineResolverBase(LazySvc<IEnumerable<ILookUp>> bui
             .ToList();
 
         // add "query" if it was not already added previously (Oqt has it) based on "querystring"
-        //if (!existingList.HasSource(LookUpConstants.SourceQuery))
         if (!sources.HasSource(LookUpConstants.SourceQuery))
             additions
                 .FirstOrDefault(lu => lu.Name.EqualsInsensitive(LookUpConstants.SourceQueryString))

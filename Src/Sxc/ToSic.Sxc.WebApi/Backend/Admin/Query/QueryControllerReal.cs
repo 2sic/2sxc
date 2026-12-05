@@ -5,7 +5,6 @@ using ToSic.Eav.DataSources.Query.Sys;
 using ToSic.Eav.ImportExport.Sys;
 using ToSic.Eav.LookUp.Sys.Engines;
 using ToSic.Sxc.Apps.Sys;
-using ToSic.Sxc.LookUp.Sys;
 using ToSic.Sys.Utils;
 
 namespace ToSic.Sxc.Backend.Admin.Query;

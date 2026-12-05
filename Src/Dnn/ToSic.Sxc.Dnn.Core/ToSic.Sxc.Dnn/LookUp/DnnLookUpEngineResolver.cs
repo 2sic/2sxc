@@ -15,7 +15,8 @@ namespace ToSic.Sxc.Dnn.LookUp;
 /// Internally it asks DNN for the current Property-Access objects and prepares them for use in EAV.
 /// </summary>
 internal class DnnLookUpEngineResolver(IZoneCultureResolver cultureResolver, LazySvc<IHttp> httpLazy, LazySvc<IEnumerable<ILookUp>> builtInSources)
-    : LookUpEngineResolverBase(builtInSources, "Dnn.LookUp", connect: [cultureResolver, httpLazy])
+    : LookUpEngineResolverBase(builtInSources, "Dnn.LookUp", connect: [cultureResolver, httpLazy]),
+        ILookUpEngineResolver
 {
     protected override LookUpEngine BuildLookupEngine(int moduleId)
     {
