@@ -16,7 +16,8 @@ namespace ToSic.Sxc.Code;
 /// <param name="paramsDictionary"></param>
 [PrivateApi]
 [ShowApiWhenReleased(ShowApiMode.Never)]
-internal class TypedRazorModel(CompileCodeHelperSpecs helperSpecs, IDictionary<string, object?>? paramsDictionary) : ITypedRazorModel
+internal class TypedRazorModel(CompileCodeHelperSpecs helperSpecs, IDictionary<string, object?>? paramsDictionary)
+    : ITypedRazorModel
 {
     private readonly IDictionary<string, object?> _paramsDictionary = paramsDictionary?.ToInvariant()
                                                                       ?? new Dictionary<string, object?>();
@@ -83,10 +84,18 @@ internal class TypedRazorModel(CompileCodeHelperSpecs helperSpecs, IDictionary<s
         if (required == false)
             return null;
 
-        var call = $"{nameof(TypedRazorModel)}.{method}(\"{name}\")";
-        var callReqFalse = call.Replace(")", ", required: false)");
-        throw new ArgumentException($@"Tried to get parameter with {call} but parameter '{name}' not provided. 
-Either change the calling Html.Partial(""{helperSpecs.CodeFileName}"", {{ {name} = ... }} ) or use {callReqFalse} to make it optional.", nameof(name));
+        var call = $"MyModel.{method}(\"{name}\")";
+        var requiredOnCall = required == null
+            ? ""
+            : ", required: true";
+        var call = $"MyModel.{method}(\"{name}\"{requiredOnCall})";
+        var callReqFalse = $"MyModel.{method}(\"{name}\", required: false)";
+        throw new ArgumentException($$"""
+                                      Tried to get value with {{call}} but value '{{name}}' is missing. 
+                                      Tried to get value with {{call}} but required value '{{name}}' is missing. 
+                                      Either change the calling Html.Partial("{{helperSpecs.CodeFileName}}", { {{name}} = ... } )
+                                      or use {{callReqFalse}} to make it optional.
+                                      """, nameof(name));
     }
 
     #endregion
