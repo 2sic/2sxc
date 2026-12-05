@@ -177,6 +177,8 @@ public abstract class CodeTyped : CustomCodeBase, IHasCodeLog, ITypedCode16, ICo
 
     #endregion
 
+    [PrivateApi("Not useful in code files, hidden v22.04")]
+    [ShowApiWhenReleased(ShowApiMode.Never)]
     public ITypedRazorModel MyModel => new TypedRazorModel(CodeHelper.Specs, null);
 
     #region MyContext & UniqueKey
