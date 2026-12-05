@@ -86,6 +86,7 @@ public interface ITypedRazorModel: IHasKeys
     /// </param>
     /// <returns>The resulting object is `dynamic` which is necessary for making calls to methods etc.</returns>
     /// <remarks>New in 16.05</remarks>
+    [PrivateApi("Deprecated in v22.03 - I don't think there is use for this; hide for now; remove ca. v23 or v24")]
     dynamic? Code(string name, NoParamOrder npo = default, object? fallback = default, bool? required = default);
 
     #endregion
