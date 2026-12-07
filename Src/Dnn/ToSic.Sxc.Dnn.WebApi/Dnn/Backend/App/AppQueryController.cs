@@ -34,7 +34,7 @@ public class AppQueryController : DnnApiController, IAppQueryController, IHasLog
         [FromUri] string name,
         [FromUri] int? appId = null,
         [FromUri] string stream = null,
-        [FromUri] bool? includeGuid = false
+        [FromUri] bool? includeGuid = null
     )
     {
         // Experimental: move block context availability to the specific call, instead of on the whole controller.
@@ -51,7 +51,7 @@ public class AppQueryController : DnnApiController, IAppQueryController, IHasLog
         [FromBody] QueryParametersDtoFromClient more,
         [FromUri] int? appId = null,
         [FromUri] string stream = null,
-        [FromUri] bool? includeGuid = false
+        [FromUri] bool? includeGuid = null
     )
     {
         // Experimental: move block context availability to the specific call, instead of on the whole controller.
