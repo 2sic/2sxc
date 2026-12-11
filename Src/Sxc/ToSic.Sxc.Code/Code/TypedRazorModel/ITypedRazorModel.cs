@@ -77,6 +77,12 @@ public interface ITypedRazorModel: IHasKeys
     /// Get code forwarded to the current razor.
     /// Code was usually created in the caller using `GetCode(...)` and may need to be passed around.
     /// </summary>
+    /// <remarks>>
+    /// IMPORTANT
+    /// As of 2026-12 it's used extensively in the tutorials for background plumbing.
+    /// This is probably the most - and possibly only use case.
+    /// We removed all in 2026-12-11, so we will probably drop it here soon as well.
+    /// </remarks>
     /// <param name="name">Property name on the passed in data object</param>
     /// <param name="npo">see [](xref:NetCode.Conventions.NamedParameters)</param>
     /// <param name="fallback">A fallback to use if not found - not commonly used here.</param>

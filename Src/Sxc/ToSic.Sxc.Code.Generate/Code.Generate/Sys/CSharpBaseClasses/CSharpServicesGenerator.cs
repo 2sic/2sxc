@@ -51,7 +51,7 @@ public class CSharpServicesGenerator(IUser user, IAppReaderFactory appReadFac)
             Body = $$"""
                      {{CSharpGeneratorHelper.DoNotModifyMessage}}
                      
-                     {{CSharpGeneratorHelper.GeneratorHeader(genSpecs, cSharpSpecs, user.Name)}}
+                     {{CSharpGeneratorHelper.GeneratorHeader(genSpecs, cSharpSpecs)}}
                      
                      {{string.Join("\n", allUsings)}}
                      

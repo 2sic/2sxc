@@ -50,7 +50,7 @@ public class RazorViewsGenerator(IUser user, IAppReaderFactory appReadFac)
             Body = $$"""
                      {{CSharpGeneratorHelper.DoNotModifyMessage}}
 
-                     {{CSharpGeneratorHelper.GeneratorHeader(GeneratorSpecs, cSharpSpecs, user.Name)}}
+                     {{CSharpGeneratorHelper.GeneratorHeader(GeneratorSpecs, cSharpSpecs)}}
 
                      {{string.Join("\n", allUsings)}}
 

@@ -21,7 +21,7 @@ internal class CSharpTypedDataModelGenerator(FileGeneratorSpecs generatorSpecs, 
           }
           */
 
-          {{CSharpGeneratorHelper.GeneratorHeader(generatorSpecs, fileSpecs.FileSetSpecs, fileSpecs.UserName)}}
+          {{CSharpGeneratorHelper.GeneratorHeader(generatorSpecs, fileSpecs.FileSetSpecs)}}
           
           """;
 

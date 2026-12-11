@@ -25,7 +25,7 @@ internal class CSharpCustomModelGenerator(FileGeneratorSpecs generatorSpecs, ILo
           }
           */
 
-          {{CSharpGeneratorHelper.GeneratorHeader(generatorSpecs, fileSpecs.FileSetSpecs, fileSpecs.UserName)}}
+          {{CSharpGeneratorHelper.GeneratorHeader(generatorSpecs, fileSpecs.FileSetSpecs)}}
           
           """;
 
