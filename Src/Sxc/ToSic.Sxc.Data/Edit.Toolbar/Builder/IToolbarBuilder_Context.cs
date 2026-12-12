@@ -20,14 +20,14 @@ public partial interface IToolbarBuilder
     /// <param name="npo">see [](xref:NetCode.Conventions.NamedParameters)</param>
     /// <param name="message">Optional message or a resources key such as `Resources.ToolbarShowingDemo`</param>
     /// <returns></returns>
-    [InternalApi_DoNotUse_MayChangeWithoutNotice("WIP 16.02")]
+    [PrivateApi("WIP 16.02 - as of v23 not sure if it's still used, may have been a leftover of old tutorials")]
     IToolbarBuilder DetectDemo(
         ICanBeEntity root,
         NoParamOrder npo = default,
         string? message = default);
 
     /// <summary>
-    /// Condition to apply if the toolbar would show, but maybe shouldn't.
+    /// Show-Condition to apply if the toolbar would show, but maybe shouldn't.
     /// For example, you can prevent the toolbar from appearing if it's the Demo-Item.
     ///
     /// For expensive conditions, use the overload which accepts a function. 
@@ -40,7 +40,7 @@ public partial interface IToolbarBuilder
     IToolbarBuilder Condition(bool condition);
 
     /// <summary>
-    /// Condition to apply if the toolbar would show, but maybe shouldn't.
+    /// Show-Condition to apply if the toolbar would show, but maybe shouldn't.
     /// For example, you can prevent the toolbar from appearing if it's the Demo-Item.
     ///
     /// This accepts a function to check the condition.
@@ -91,4 +91,10 @@ public partial interface IToolbarBuilder
     /// </remarks>
     IToolbarBuilder Group(string? name = null);
 
+    [PrivateApi("WIP v23")]
+    IToolbarBuilder Branch(
+        bool condition,
+        NoParamOrder npo = default,
+        Func<IToolbarBuilder, IToolbarBuilder>? ifTrue = default,
+        Func<IToolbarBuilder, IToolbarBuilder>? ifFalse = default);
 }
