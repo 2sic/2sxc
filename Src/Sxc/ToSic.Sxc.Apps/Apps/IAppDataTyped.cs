@@ -45,7 +45,7 @@ public interface IAppDataTyped: IDataSource
 
     #endregion
 
-    #region GetAll, GetOne, GetMany WIP v17.02+
+    #region GetAll, GetOne, GetMany, TryGetOne
 
     /// <summary>
     /// Get all data from the app of the specified type.
@@ -60,7 +60,7 @@ public interface IAppDataTyped: IDataSource
     /// <param name="nullIfNotFound">if set, will return null if the type doesn't exist - default is empty list.</param>
     /// <returns></returns>
     /// <remarks>
-    /// Released in v17.03.
+    /// * Released in v17.03.
     /// </remarks>
     IEnumerable<T>? GetAll<T>(NoParamOrder npo = default, string? typeName = default,
         bool nullIfNotFound = default)
@@ -75,8 +75,9 @@ public interface IAppDataTyped: IDataSource
     /// <param name="skipTypeCheck">allow get even if the Content-Type of the item with the ID doesn't match the type specified in the parameter T</param>
     /// <returns></returns>
     /// <remarks>
-    /// Released in v17.03.
+    /// * Released in v17.03.
     /// </remarks>
+    /// <exception cref="ArgumentOutOfRangeException"></exception>
     T? GetOne<T>(int id, NoParamOrder npo = default, bool skipTypeCheck = false)
         where T : class, IModelFromData;
 
@@ -93,8 +94,35 @@ public interface IAppDataTyped: IDataSource
     /// * Released in v17.03.
     /// * Minor: parameter `id` renamed to `guid` in v23
     /// </remarks>
+    /// <exception cref="ArgumentOutOfRangeException"></exception>
     T? GetOne<T>(Guid guid, NoParamOrder npo = default, bool skipTypeCheck = false)
         where T : class, IModelFromData;
 
+    /// <summary>
+    /// Try to get a single item from the app with the specified ID, returns `null` if not found or the ID is `null`.
+    /// </summary>
+    /// <typeparam name="T">The type to convert to - usually inheriting `Custom.Data.CustomItem` or `CustomModel`</typeparam>
+    /// <param name="id">the ID as an int</param>
+    /// <param name="npo">see [](xref:NetCode.Conventions.NamedParameters)</param>
+    /// <param name="skipTypeCheck">allow get even if the Content-Type of the item with the ID doesn't match the type specified in the parameter T</param>
+    /// <returns></returns>
+    /// <remarks>
+    /// * New in v23
+    /// </remarks>
+    T? TryGetOne<T>(int? id, NoParamOrder npo = default, bool skipTypeCheck = false)
+        where T : class, IModelFromData;
+    /// <summary>
+    /// Try to get a single item from the app with the specified GUID, returns `null` if not found or the GUID is `null`.
+    /// </summary>
+    /// <typeparam name="T">The type to convert to - usually inheriting `Custom.Data.CustomItem` or `CustomModel`</typeparam>
+    /// <param name="guid">the ID as GUID</param>
+    /// <param name="npo">see [](xref:NetCode.Conventions.NamedParameters)</param>
+    /// <param name="skipTypeCheck">allow get even if the Content-Type of the item with the ID doesn't match the type specified in the parameter T</param>
+    /// <returns></returns>
+    /// <remarks>
+    /// * New in v23
+    /// </remarks>
+    T? TryGetOne<T>(Guid? guid, NoParamOrder npo = default, bool skipTypeCheck = false)
+        where T : class, IModelFromData;
     #endregion
 }

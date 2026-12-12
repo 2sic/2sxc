@@ -38,10 +38,17 @@ internal class DataSourceToTypedHelper(ICodeDataFactory cdf, IDataSource dataSou
 
     public T? GetOne<T>(int id, bool skipTypeCheck)
         where T : class, IModelFromData
-        => cdf.GetOne<T>(() => dataSource.List.TryGetOne(id), id, skipTypeCheck);
+        => cdf.GetOne<T>(() => dataSource.List.GetOne(id), id, skipTypeCheck);
 
     public T? GetOne<T>(Guid guid, bool skipTypeCheck)
         where T : class, IModelFromData
-        => cdf.GetOne<T>(() => dataSource.List.TryGetOne(guid), guid, skipTypeCheck);
+        => cdf.GetOne<T>(() => dataSource.List.GetOne(guid), guid, skipTypeCheck);
 
+    public T? TryGetOne<T>(int id, bool skipTypeCheck)
+        where T : class, IModelFromData
+        => cdf.GetOne<T>(() => dataSource.List.TryGetOne(id), id, skipTypeCheck);   // Note: returns null if contents was null
+
+    public T? TryGetOne<T>(Guid guid, bool skipTypeCheck)
+        where T : class, IModelFromData
+        => cdf.GetOne<T>(() => dataSource.List.TryGetOne(guid), guid, skipTypeCheck);   // Note: returns null if contents was null
 }
