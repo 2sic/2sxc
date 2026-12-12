@@ -68,7 +68,7 @@ public class EditIdentifierProviderContentGroupIndexToId(AppWorkChain<WorkBlocks
                         return l.Return(identifier, $"using identifier with existing type {identifier.ContentTypeName}");
 
                     // look up type
-                    var target = appCtx.AppReader.List.GetOne(identifier.Parent.Value)!;
+                    var target = appCtx.AppReader.List.TryGetOne(identifier.Parent.Value)!;
                     var field = target.Type[identifier.Field]!;
                     identifier = identifier with
                     {
@@ -81,7 +81,7 @@ public class EditIdentifierProviderContentGroupIndexToId(AppWorkChain<WorkBlocks
                 // Otherwise it's an edit operation, and it could be a different content-type than is configured for the field
                 // because the field may be configured for multiple types
                 lOuter.A("identifier is edit");
-                var realEntity = appCtx.AppReader.List.GetOne(identifier.EntityId);
+                var realEntity = appCtx.AppReader.List.TryGetOne(identifier.EntityId);
                 if (realEntity == null)
                     return l.ReturnNull("identifier is edit, but couldn't find real entity.");
                 identifier = identifier with { ContentTypeName = realEntity.Type.NameId };

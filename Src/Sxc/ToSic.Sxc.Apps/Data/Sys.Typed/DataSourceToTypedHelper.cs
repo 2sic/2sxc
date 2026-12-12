@@ -36,14 +36,12 @@ internal class DataSourceToTypedHelper(ICodeDataFactory cdf, IDataSource dataSou
             : cdf.AsCustomList<T>(source: list, npo: default, nullIfNull: nullIfNotFound);
     }
 
-    /// <inheritdoc />
-    public T? GetOne<T>(int id, NoParamOrder npo, bool skipTypeCheck)
+    public T? GetOne<T>(int id, bool skipTypeCheck)
         where T : class, IModelFromData
-        => cdf.GetOne<T>(() => dataSource.List.GetOne(id), id, skipTypeCheck);
+        => cdf.GetOne<T>(() => dataSource.List.TryGetOne(id), id, skipTypeCheck);
 
-    /// <inheritdoc />
-    public T? GetOne<T>(Guid id, NoParamOrder npo, bool skipTypeCheck)
+    public T? GetOne<T>(Guid guid, bool skipTypeCheck)
         where T : class, IModelFromData
-        => cdf.GetOne<T>(() => dataSource.List.GetOne(id), id, skipTypeCheck);
+        => cdf.GetOne<T>(() => dataSource.List.TryGetOne(guid), guid, skipTypeCheck);
 
 }

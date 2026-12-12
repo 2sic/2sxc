@@ -199,7 +199,7 @@ public partial class SimpleDataEditService(
     public void Update(int entityId, Dictionary<string, object?> values)
     {
         var l = Log.Fn($"update i:{entityId}");
-        var original = CtxWithDb.AppReader.List.FindRepoId(entityId)
+        var original = CtxWithDb.AppReader.List.TryGetByRepoId(entityId)
             ?? throw new NullReferenceException($"Can't Update, original not found with ID {entityId}");
         var (entity, publishing) = BuildNewEntity(original.Type, values, null, original.IsPublished);
         entUpdate.New(NewAppWorkContextWithDbForOperation())

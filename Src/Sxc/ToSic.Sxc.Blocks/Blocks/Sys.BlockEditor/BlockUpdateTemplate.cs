@@ -47,7 +47,7 @@ public class BlockUpdateTemplate(LazySvc<AppWorkContextService> appWorkCtxSvc, A
         }
 
         // only set preview / content-group-reference - but must use the guid
-        var templateGuid = block.App.AppReader.List.GetOne(templateId)!.EntityGuid;
+        var templateGuid = block.App.AppReader.List.TryGetOne(templateId)!.EntityGuid;
         updater.SetPreview(block.Context.Module.Id, templateGuid);
         return l.Return(null, "only set preview, return null");
     }

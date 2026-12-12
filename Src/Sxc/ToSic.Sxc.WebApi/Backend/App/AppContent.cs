@@ -148,7 +148,7 @@ public class AppContent(
             DataController.Update(id.Value, cleanedNewItem!);
 
         return InitEavAndSerializer(AppReader.AppId, Context.Permissions.IsContentAdmin, null)
-            .Convert(AppReader.List.GetOne(id.Value)!)!;
+            .Convert(AppReader.List.TryGetOne(id.Value)!)!;
     }
 
     private bool AddParentRelationship(IDictionary<string, object?> valuesCaseInsensitive, int addedEntityId)

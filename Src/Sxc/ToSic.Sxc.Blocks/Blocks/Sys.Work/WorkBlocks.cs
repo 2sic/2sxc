@@ -39,7 +39,7 @@ public class WorkBlocks(IZoneCultureResolver cultureResolver, Generator<QueryDef
     public BlockConfiguration GetBlockConfig(Guid contentGroupGuid)
     {
         var l = Log.Fn<BlockConfiguration>($"get CG#{contentGroupGuid}");
-        var groupEntity = GetContentGroups().GetOne(contentGroupGuid);
+        var groupEntity = GetContentGroups().TryGetOne(contentGroupGuid);
         var found = groupEntity != null;
         return l.Return(found
                 ? new BlockConfiguration(groupEntity, MyOptions, null, qDefBuilder, cultureResolver.CurrentCultureCode, Log)
@@ -61,7 +61,7 @@ public class WorkBlocks(IZoneCultureResolver cultureResolver, Generator<QueryDef
         var result = createTempBlockForPreview
             ? new(null,
                 MyOptions,
-                MyOptions.Data.List.GetOne(blockId.PreviewView),
+                MyOptions.Data.List.TryGetOne(blockId.PreviewView),
                 qDefBuilder,
                 cultureResolver.CurrentCultureCode,
                 Log

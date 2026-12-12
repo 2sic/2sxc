@@ -52,7 +52,7 @@ public class EditIdentifierProviderContentGroupModeDetection()
             return l.ReturnFalse("no parent");
 
         // get the entity and determine if it's a content-block. If yes, that should affect the differences in load/save
-        var entity = appCtx.AppReader.List.GetOne(identifier.Parent.Value)!;
+        var entity = appCtx.AppReader.List.TryGetOne(identifier.Parent.Value)!;
         var isContentGroup = entity.Type.Name == AppConstants.ContentGroupTypeName;
         return l.Return(isContentGroup, $"type name should match: {isContentGroup}");
     }

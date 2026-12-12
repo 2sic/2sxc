@@ -69,7 +69,7 @@ partial class CmsBlock
 
                     try
                     {
-                        var itm = originals.GetOne(entityId)!;
+                        var itm = originals.TryGetOne(entityId)!;
                         entitiesToDeliver.Add(EntityInBlockDecorator.Wrap(
                             entity: itm,
                             fieldName: null,
@@ -133,7 +133,7 @@ partial class CmsBlock
 
             // If there is no presentationList entity, take default entity
             if (presentationId.HasValue)
-                return originals.GetOne(presentationId.Value);
+                return originals.TryGetOne(presentationId.Value);
 
             return null;
         }

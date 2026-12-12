@@ -72,7 +72,7 @@ public class AdamSecurityCheckService(LazySvc<PermissionCheckFactory> permCheckF
             return l.ReturnFalse("user not restricted / has grants");
 
         // check if the data is public
-        var itm = AdamContext.AppReader.List.GetOne(guid);
+        var itm = AdamContext.AppReader.List.TryGetOne(guid);
         if (!(itm?.IsPublished ?? false))
             return l.ReturnFalse("not draft");
 
