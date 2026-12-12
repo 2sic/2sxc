@@ -22,11 +22,11 @@ internal class TypedQuery(DataSourceBase.Dependencies services, LazySvc<QueryFac
     /// <inheritdoc />
     T? ITypedQuery.GetOne<T>(int id, NoParamOrder npo, bool skipTypeCheck)
         where T : class
-        => ToTypedHelper.GetOne<T>(id, npo, skipTypeCheck);
+        => ToTypedHelper.GetOne<T>(id: id, skipTypeCheck: skipTypeCheck);
 
     /// <inheritdoc />
     T? ITypedQuery.GetOne<T>(Guid guid, NoParamOrder npo, bool skipTypeCheck)
         where T : class
-        => ToTypedHelper.GetOne<T>(guid, npo, skipTypeCheck);
+        => ToTypedHelper.GetOne<T>(guid: guid, skipTypeCheck: skipTypeCheck);
 
 }

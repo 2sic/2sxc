@@ -68,12 +68,12 @@ internal class AppDataTyped(Eav.DataSources.App.Dependencies services, Generator
     /// <inheritdoc />
     T? IAppDataTyped.GetOne<T>(int id, NoParamOrder npo, bool skipTypeCheck)
         where T : class
-        => ToTypedHelper.GetOne<T>(id, npo, skipTypeCheck);
+        => ToTypedHelper.GetOne<T>(id: id, skipTypeCheck: skipTypeCheck);
 
     /// <inheritdoc />
-    T? IAppDataTyped.GetOne<T>(Guid id, NoParamOrder npo, bool skipTypeCheck)
+    T? IAppDataTyped.GetOne<T>(Guid guid, NoParamOrder npo, bool skipTypeCheck)
         where T : class
-        => ToTypedHelper.GetOne<T>(id, npo, skipTypeCheck);
+        => ToTypedHelper.GetOne<T>(guid: guid, skipTypeCheck: skipTypeCheck);
 
     #endregion
 
