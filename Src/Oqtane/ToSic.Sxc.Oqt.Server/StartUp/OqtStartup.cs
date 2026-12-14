@@ -127,8 +127,7 @@ public class OqtStartup : IServerStartup
         // because it has dependency on ToSic_Eav_* sql tables, before this tables are actually created by oqtane 2.3.x,
         // but after next restart of oqtane application all is ok, and all 2sxc global types are loaded as expected
 
-        var bootCoordinator = serviceProvider.Build<BootCoordinator>();
-        bootCoordinator.StartUp();
+        RunBootProcesses(serviceProvider);
 
         // Clean the App_Data/2sxc.bin folder
         serviceProvider.Build<Util>().CleanTempAssemblyFolder();
@@ -146,6 +145,13 @@ public class OqtStartup : IServerStartup
             foreach (var (url, page, setting) in SxcDialogs)
                 endpoints.MapFallback(url, context => EditUiMiddleware.PageOutputCached(context, env, page, setting));
         });
+    }
+
+    internal static void RunBootProcesses(ISysServiceProvider serviceProvider)
+    {
+        // Boot processes such as the preset app loader depend on scoped services.
+        using var scope = serviceProvider.CreateScope();
+        scope.GetSysServiceProvider().Build<BootCoordinator>().StartUp();
     }
 
     public void ConfigureMvc(IMvcBuilder mvcBuilder)
