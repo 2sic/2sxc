@@ -81,8 +81,8 @@ partial class OqtRegisterServices
         services.TryAddTransient<IEnvironmentInstaller, OqtEnvironmentInstaller>();
         services.TryAddTransient<IPlatformAppInstaller, OqtEnvironmentInstaller>();
 
-        // Installation: Verify the Razor Helper DLLs are available
-        services.TryAddSingleton<GlobalTypesCheck>();
+        // The preset check resolves its app reader lazily from the rendering scope.
+        services.TryAddScoped<GlobalTypesCheck>();
 
         return services;
     }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Microsoft.Extensions.DependencyInjection;
+using ToSic.Sxc.Oqt.Server.Installation;
 using ToSic.Sxc.Oqt.Server.StartUp;
 using ToSic.Sys.Boot;
 using ToSic.Sys.DI;
@@ -24,6 +25,21 @@ public class OqtStartupTests
         OqtStartup.RunBootProcesses(provider.GetSysServiceProvider());
 
         Equal(["run", "dispose"], dependency.Calls);
+    }
+
+    [Fact]
+    public void AddSxcOqtane_DoesNotShareGlobalTypesCheck_BetweenRenderScopes()
+    {
+        using var provider = new ServiceCollection()
+            .AddSxcOqtane()
+            .AddSysCoreDiAllTac()
+            .BuildServiceProvider(validateScopes: true);
+        using var first = provider.CreateScope();
+        using var second = provider.CreateScope();
+
+        var check = first.GetSysServiceProvider().GetRequiredService<GlobalTypesCheck>();
+
+        NotSame(check, second.GetSysServiceProvider().GetRequiredService<GlobalTypesCheck>());
     }
 
     private sealed class FakeBootProcess(ScopedDependency dependency) : ServiceBase("Test.Boot"), IBootProcess
