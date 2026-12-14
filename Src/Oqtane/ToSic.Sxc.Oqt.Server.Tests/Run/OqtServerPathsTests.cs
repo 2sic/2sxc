@@ -70,7 +70,7 @@ public class OqtServerPathsTests
         using var services = new ServiceCollection()
             .AddSingleton<IWebHostEnvironment>(hosting)
             .AddScoped<ITenantManager, FakeTenantManager>()
-            .AddTransient(typeof(LazySvc<>))
+            .AddSysCoreDiAllTac()
             .AddTransient<IServerPaths, OqtServerPaths>()
             .AddSingleton<SingletonPathConsumer>()
             .BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true, ValidateOnBuild = true });

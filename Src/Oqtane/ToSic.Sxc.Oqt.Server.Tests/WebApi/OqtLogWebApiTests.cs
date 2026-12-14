@@ -14,6 +14,7 @@ using Microsoft.Extensions.Logging;
 using ToSic.Sxc.Oqt.Server.Controllers;
 using ToSic.Sxc.WebApi.Sys.ActionFilters;
 using ToSic.Sys.Logging;
+using ToSic.Sys.Run.Startup;
 
 namespace ToSic.Sxc.Oqt.Server.Tests.WebApi;
 
@@ -44,7 +45,7 @@ public class OqtLogWebApiTests
     {
         const string historyGroup = "web-api.test";
         var store = new FakeLogStore();
-        using var services = new ServiceCollection().AddSingleton<ILogStore>(store).BuildServiceProvider();
+        using var services = CreateServices(store);
         var log = new Log("Api.Test");
         var executing = CreateExecutingContext(services, log);
         var error = new InvalidOperationException("Test action failed");
@@ -66,7 +67,7 @@ public class OqtLogWebApiTests
     {
         const string controllerGroup = "web-api.controller";
         var store = new FakeLogStore();
-        using var services = new ServiceCollection().AddSingleton<ILogStore>(store).BuildServiceProvider();
+        using var services = CreateServices(store);
         var log = new Log("Api.Test");
         var executing = CreateExecutingContext(services, log);
         var controllerFilter = new OqtLogWebApiAttribute(controllerGroup);
@@ -94,7 +95,7 @@ public class OqtLogWebApiTests
     public async Task Execute_RunsActionAndClosesTimer_WhenInsightsStoreThrows(bool actionThrows)
     {
         var store = new FakeLogStore { FailOnAdd = true };
-        using var services = new ServiceCollection().AddSingleton<ILogStore>(store).BuildServiceProvider();
+        using var services = CreateServices(store);
         var log = new Log("Api.Test");
         var executing = CreateExecutingContext(services, log);
         var filter = new OqtLogWebApiAttribute();
@@ -119,7 +120,7 @@ public class OqtLogWebApiTests
     {
         using var loggerFactory = new FailingLoggerFactory();
         var log = new MelLogFactory(loggerFactory).Create("Api.Test", null, new());
-        using var services = new ServiceCollection().AddSingleton<ILogStore>(new MelLogStore()).BuildServiceProvider();
+        using var services = CreateServices(new MelLogStore());
         var executing = CreateExecutingContext(services, log);
         var filter = new OqtLogWebApiAttribute();
         var actionError = new InvalidOperationException("Test action failed");
@@ -130,6 +131,12 @@ public class OqtLogWebApiTests
         Same(actionError, failure);
         Equal(1, loggerFactory.LogAttempts);
     }
+
+    private static ServiceProvider CreateServices(ILogStore store)
+        => new ServiceCollection()
+            .AddSysCoreDiServiceProviderTac()
+            .AddSingleton(store)
+            .BuildServiceProvider();
 
     private static ActionExecutingContext CreateExecutingContext(IServiceProvider services, ILog log)
     {

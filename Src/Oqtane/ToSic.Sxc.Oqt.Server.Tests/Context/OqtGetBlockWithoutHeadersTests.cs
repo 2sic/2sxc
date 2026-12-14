@@ -7,6 +7,7 @@ using ToSic.Sxc.Context.Sys;
 using ToSic.Sxc.Oqt.Server.Blocks;
 using ToSic.Sxc.Run.Startup;
 using ToSic.Sys.DI;
+using ToSic.Sys.Run.Startup;
 using ToSic.Sys.Users;
 using static Xunit.Assert;
 
@@ -22,8 +23,7 @@ public class OqtGetBlockWithoutHeadersTests
     public void PrepareContext_WithoutModuleHeaders_DoesNotThrow_AndHasNoBlock()
     {
         var services = new ServiceCollection();
-        services.AddTransient(typeof(Generator<>), typeof(Generator<>));
-        services.AddTransient(typeof(LazySvc<>), typeof(LazySvc<>));
+        services.AddSysCoreDiAllTac();
         services.AddContextProviders();
         services.AddSingleton<ISite>(_ => null!);
         services.AddSingleton<IUser>(_ => null!);

@@ -5,6 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using ToSic.Eav.Apps;
 using ToSic.Sxc.Oqt.Server.Context;
 using ToSic.Sxc.Oqt.Server.Plumbing;
+using ToSic.Sys.Run.Startup;
 using static Xunit.Assert;
 
 namespace ToSic.Sxc.Oqt.Search;
@@ -34,7 +35,10 @@ public class OqtSearchTenantTests
     [Fact]
     public void AppCacheKey_UsesBackgroundTenant_ThenRestoresRequestTenant()
     {
-        using var services = new ServiceCollection().AddSingleton<IOqtTenantContext>(new FakeTenantContext()).BuildServiceProvider();
+        using var services = new ServiceCollection()
+            .AddSysCoreDiServiceProviderTac()
+            .AddSingleton<IOqtTenantContext>(new FakeTenantContext())
+            .BuildServiceProvider();
         var accessor = new HttpContextAccessor { HttpContext = new DefaultHttpContext { RequestServices = services } };
         var keys = new OqtAppCacheKeyService(accessor);
 
