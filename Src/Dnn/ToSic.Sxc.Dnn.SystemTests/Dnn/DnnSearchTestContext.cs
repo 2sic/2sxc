@@ -22,6 +22,7 @@ using ToSic.Sxc.Sys.Integration.Paths;
 using ToSic.Sys.Capabilities.Features;
 using ToSic.Sys.DI;
 using ToSic.Sys.Logging;
+using ToSic.Sys.Run.Startup;
 
 namespace ToSic.Sxc.Dnn;
 
@@ -111,9 +112,8 @@ public sealed class DnnSearchProbe : MarshalByRefObject
         services.AddSingleton<IZoneOfSiteSvc, FakeZoneOfSiteSvc>();
         services.AddSingleton(new Mock<IContextOfBlockFactory>(MockBehavior.Strict).Object);
         services.AddSingleton(new Mock<IEditionService>(MockBehavior.Strict).Object);
-        services.AddTransient(typeof(LazySvc<>));
-        services.AddTransient(typeof(Generator<>));
-        services.AddTransient<IAppsCacheSelector, AppsCacheSelector>();
+        services.AddSysCoreDi();
+        services.AddScoped<IAppsCacheSelector, AppsCacheSelector>();
         services.AddTransient<DnnCultureResolver>();
         services.AddTransient<DnnSiteFactory>();
         services.AddScoped<DnnSiteShareWip>();
