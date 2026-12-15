@@ -1,5 +1,6 @@
 ﻿using System.Text;
 using ToSic.Eav.Apps.ImportExport.Sys;
+using ToSic.Eav.ImportExport.Sys;
 using ToSic.Eav.Persistence.Sys.Logging;
 using ToSic.Eav.Sys;
 using ToSic.Sxc.Context;
@@ -31,10 +32,10 @@ public class InstallControllerReal(
     /// <param name="packageUrl"></param>
     /// <param name="container"></param>
     /// <param name="newName"></param>
-    /// <returns></returns>
-    public string? RemotePackage(string packageUrl, IModule container, string? newName = null)
+    /// <returns>Empty success or the installation failure messages.</returns>
+    public ResponseResult RemotePackage(string packageUrl, IModule container, string? newName = null)
     {
-        var l = Log.Fn<string>();
+        var l = Log.Fn<ResponseResult>();
 
         var isApp = !container.IsContent;
 
@@ -46,9 +47,9 @@ public class InstallControllerReal(
 
         l.A($"install completed with success:{success}");
 
-        return success 
-            ? l.ReturnAsOk(null) 
-            : l.Return(MessageBuilder(messages));
+        return success
+            ? l.ReturnAsOk(ResponseResult.Ok)
+            : l.Return(ResponseResult.Error(MessageBuilder(messages)), "error");
     }
 
     private static string MessageBuilder(List<Message> messages)

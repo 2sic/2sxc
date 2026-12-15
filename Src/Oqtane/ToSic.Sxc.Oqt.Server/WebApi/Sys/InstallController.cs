@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Oqtane.Shared;
-using System.Net;
+using ToSic.Eav.WebApi.Sys.ImportExport;
 using ToSic.Eav.WebApi.Sys.Install;
 using ToSic.Sxc.Oqt.Server.Controllers;
 using ToSic.Sxc.Oqt.Server.Installation;
@@ -45,9 +45,6 @@ public class InstallController
         HotReloadEnabledCheck.Check(); // Ensure that Hot Reload is not enabled or try to disable it.
 
         var block = this.PrepareRequestBlock().BlockOrNull;
-        var result = Real.RemotePackage(packageUrl, block?.Context.Module, newName);
-        return result == null
-            ? Ok()
-            : Problem(result, null, (int)HttpStatusCode.InternalServerError);
+        return Real.RemotePackage(packageUrl, block?.Context.Module, newName).ToHttpResponse(this);
     }
 }
