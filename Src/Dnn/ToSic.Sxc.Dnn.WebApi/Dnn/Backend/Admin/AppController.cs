@@ -58,7 +58,7 @@ public class AppController : DnnApiController, IAppController
     [HttpGet]
     public HttpResponseMessage Export(int zoneId, int appId, bool includeContentGroups, bool resetAppGuid, bool assetsAdam, bool assetsSite, bool assetAdamDeleted = true)
         => Real.Export(new(zoneId, appId, includeContentGroups, resetAppGuid, assetsAdam, assetsSite, assetAdamDeleted))
-            .ToHttpResponse();
+            .ToHttpResponse(this);
 
     /// <inheritdoc />
     [HttpGet]

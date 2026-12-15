@@ -111,9 +111,9 @@ public class AppExtensionsControllerReal(
     /// </summary>
     /// <param name="appId">App identifier</param>
     /// <param name="name">Extension folder name</param>
-    /// <returns>HTTP response containing the file data.</returns>
-    public FileResult Download(int appId, string name)
-        => exportExtensionLazy.Value.Export(appId, name);
+    /// <returns>The extension archive for download.</returns>
+    public ResponseResult Download(int appId, string name)
+        => ResponseResult.FromFile(exportExtensionLazy.Value.Export(appId, name));
 
     /// <summary>
     /// Delete an extension and optionally its data.

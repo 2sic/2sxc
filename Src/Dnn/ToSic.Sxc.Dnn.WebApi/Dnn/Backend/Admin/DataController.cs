@@ -38,7 +38,7 @@ public class DataController : DnnApiController, IAdminDataController
     [HttpGet]
     [AllowAnonymous] // will do security check internally
     public HttpResponseMessage BundleExport(int appId, Guid exportConfiguration, int indentation = 0)
-        => Real.BundleExport(appId, exportConfiguration, indentation).ToHttpResponse();
+        => Real.BundleExport(appId, exportConfiguration, indentation).ToHttpResponse(this);
 
     /// <inheritdoc />
     [HttpPost]

@@ -82,7 +82,7 @@ public class AppExtensionsController : DnnApiController, IAppExtensionsControlle
     //[SupportedModules(DnnSupportedModuleNames)]
     [DnnAuthorize(StaticRoles = "Administrators")]
     public HttpResponseMessage Download(int appId, string name)
-        => Real.Download(appId, name).ToHttpResponse();
+        => Real.Download(appId, name).ToHttpResponse(this);
 
     /// <inheritdoc />
     [HttpDelete]
