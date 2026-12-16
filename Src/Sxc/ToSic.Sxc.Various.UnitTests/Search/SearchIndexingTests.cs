@@ -1,8 +1,7 @@
-using System.Collections.Generic;
 using ToSic.Eav.DataSource;
 using ToSic.Sxc.Search.Sys;
 
-namespace ToSic.Sxc.Tests.Search;
+namespace ToSic.Sxc.Search;
 
 public class SearchIndexingTests
 {

@@ -1,6 +1,6 @@
 ﻿using ToSic.Sxc.Edit.Toolbar.Sys.Rules;
 
-namespace ToSic.Sxc.Tests.EditTests.ToolbarRuleTests;
+namespace ToSic.Sxc.Edit.ToolbarRuleTests;
 
 
 public class ToolbarRuleOpPickTests

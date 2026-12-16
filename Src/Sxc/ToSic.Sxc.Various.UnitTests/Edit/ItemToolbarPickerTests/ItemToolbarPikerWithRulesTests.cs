@@ -1,8 +1,8 @@
 ﻿using ToSic.Sxc.Edit.Toolbar.Sys;
 using ToSic.Sxc.Edit.Toolbar.Sys.Rules;
-using ToSic.Sxc.Tests.EditTests.ToolbarRuleTests;
+using ToSic.Sxc.Edit.ToolbarRuleTests;
 
-namespace ToSic.Sxc.Tests.EditTests.ItemToolbarPickerTests;
+namespace ToSic.Sxc.Edit.ItemToolbarPickerTests;
 
 
 public class ItemToolbarPikerWithRulesTests

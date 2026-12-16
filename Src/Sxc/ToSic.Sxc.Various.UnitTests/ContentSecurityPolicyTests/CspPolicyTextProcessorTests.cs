@@ -1,6 +1,6 @@
 ﻿using ToSic.Sxc.Web.Sys.ContentSecurityPolicy;
 
-namespace ToSic.Sxc.Tests.ContentSecurityPolicyTests;
+namespace ToSic.Sxc.ContentSecurityPolicyTests;
 
 
 public class CspPolicyTextProcessorTests

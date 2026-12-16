@@ -1,7 +1,7 @@
 ﻿using ToSic.Sxc.Context;
-using static ToSic.Sxc.Tests.LinksAndImages.ParametersTestExtensions;
+using static ToSic.Sxc.LinksAndImages.ParametersTestExtensions;
 
-namespace ToSic.Sxc.Tests.ContextTests;
+namespace ToSic.Sxc.ContextTests;
 
 internal class ParametersTestData
 {

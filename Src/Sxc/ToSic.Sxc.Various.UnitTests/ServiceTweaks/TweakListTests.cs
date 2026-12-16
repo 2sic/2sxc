@@ -1,6 +1,6 @@
 ﻿using ToSic.Sxc.Services.Tweaks.Sys;
 
-namespace ToSic.Sxc.Tests.ServiceTweaks;
+namespace ToSic.Sxc.ServiceTweaks;
 
 
 public class TweakListTests

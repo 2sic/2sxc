@@ -1,6 +1,6 @@
 ﻿using static ToSic.Sxc.Edit.Toolbar.Sys.Rules.ToolbarRuleOperation;
 
-namespace ToSic.Sxc.Tests.EditTests.ToolbarRuleTests;
+namespace ToSic.Sxc.Edit.ToolbarRuleTests;
 
 
 public class ToolbarRuleBasicTests

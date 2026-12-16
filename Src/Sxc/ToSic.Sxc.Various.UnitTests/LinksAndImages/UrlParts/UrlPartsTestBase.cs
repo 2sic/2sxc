@@ -1,9 +1,7 @@
-﻿using ToSic.Sxc.Web.Sys.Url;
-
-namespace ToSic.Sxc.Tests.LinksAndImages;
+﻿namespace ToSic.Sxc.LinksAndImages.UrlParts;
 
 public class UrlPartsTestBase
 {
-    protected UrlParts UrlParts(string url) => new(url);
+    protected Web.Sys.Url.UrlParts UrlParts(string url) => new(url);
 
 }
