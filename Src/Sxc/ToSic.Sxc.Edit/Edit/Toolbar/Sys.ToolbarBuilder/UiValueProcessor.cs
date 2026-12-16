@@ -8,7 +8,7 @@ namespace ToSic.Sxc.Edit.Toolbar.Sys.ToolbarBuilder;
 
 internal class UiValueProcessor: IUrlParameterInGroupOperation
 {
-    private const string Json64Prefix = "json64:";
+    internal const string Json64Prefix = "json64:";
 
     public UrlParameter? Process(UrlParameter? set) =>
         set?.Value == null
@@ -21,9 +21,9 @@ internal class UiValueProcessor: IUrlParameterInGroupOperation
                     : set,
 
                 // For Data or Notes: must always be an object and base64
-                KeyData or KeyNote or KeyIcons => set with
+                KeyData or KeyNote => set with
                 {
-                    Value = $"{Json64Prefix}{Base64.Utf8ToBase64(JsonSerializer.Serialize(set.Value, JsonOptions.SafeJsonForHtmlAttributes))}"
+                    Value = $"{Json64Prefix}{JsonSerializer.Serialize(set.Value, JsonOptions.SafeJsonForHtmlAttributes).Utf8ToBase64()}"
                 },
 
                 // All others such as icons - make safe
