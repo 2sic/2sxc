@@ -22,6 +22,8 @@ public record ToolbarButtonDecorator : ModelFromEntity
     public const string KeyData = "data";
     public const string KeyNote = "note";
 
+    public const string KeyIcons = "icons";
+
     public string Command => GetThis("");
 
     public bool UiData => GetThis(false);

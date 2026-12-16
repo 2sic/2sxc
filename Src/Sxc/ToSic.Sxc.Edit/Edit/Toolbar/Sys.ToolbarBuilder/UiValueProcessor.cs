@@ -1,5 +1,4 @@
 ﻿using System.Text.Json;
-using ToSic.Eav.Serialization.Sys;
 using ToSic.Eav.Serialization.Sys.Json;
 using ToSic.Sxc.Web.Sys.Url;
 using ToSic.Sys.Utils;
@@ -22,7 +21,7 @@ internal class UiValueProcessor: IUrlParameterInGroupOperation
                     : set,
 
                 // For Data or Notes: must always be an object and base64
-                KeyData or KeyNote => set with
+                KeyData or KeyNote or KeyIcons => set with
                 {
                     Value = $"{Json64Prefix}{Base64.Utf8ToBase64(JsonSerializer.Serialize(set.Value, JsonOptions.SafeJsonForHtmlAttributes))}"
                 },

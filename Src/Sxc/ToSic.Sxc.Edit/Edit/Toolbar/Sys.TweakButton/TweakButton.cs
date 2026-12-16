@@ -111,7 +111,18 @@ internal class TweakButton: ITweakButton
         => value.IsEmptyOrWs() ? this : Ui(ToolbarConstants.RuleGroup, value);
 
     public ITweakButton Icon(string value)
-        => value.IsEmptyOrWs() ? this : Ui(new { icon = value });
+        => Icon(value, npo: default, name: default);
+
+    public ITweakButton Icon(
+        string value,
+        NoParamOrder npo = default,
+        string? name = default)
+        => value.IsEmptyOrWs()
+            ? this
+            : name.IsEmptyOrWs()
+                ? Ui(new { icon = value })
+                : Ui(new { icons = new Dictionary<string, string> { { name, value } } });
+                //: Ui(new ObjectToUrl().SerializeChild($"{name}={ValueToString(value)}", prefix: "icons"/* new { icons = new Dictionary<string, string> { { name, value } } }*/));
 
     public ITweakButton Classes(string value)
         => value.IsEmptyOrWs() ? this : Ui(ToolbarConstants.RuleClass, value);
@@ -189,7 +200,7 @@ internal class TweakButton: ITweakButton
         {
             null => null,
             string str => str,
-            bool bln => bln.ToString().ToLower(),
+            bool bln => bln ? "true" : "false",
             IEnumerable => JsonSerializer.Serialize(value),
             _ => value.ToString()
         };

@@ -114,6 +114,7 @@ public class ObjectToUrl
             set = setOrNull;
         }
 
+        // Handle null and strings early, as it's also enumerable
         switch (set.Value)
         {
             case null: return null;
@@ -122,7 +123,7 @@ public class ObjectToUrl
 
         var valueType = set.Value.GetType();
 
-        // Check array - not sure yet if we care
+        // Check array and List<T> / IEnumerable<T>
         if (set.Value is IEnumerable enumerable)
         {
             var isGeneric = valueType.IsGenericType;
