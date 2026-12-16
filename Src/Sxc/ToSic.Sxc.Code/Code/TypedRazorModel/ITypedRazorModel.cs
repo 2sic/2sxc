@@ -69,6 +69,20 @@ public interface ITypedRazorModel: IHasKeys
     /// <returns>Object of type T if found, `null` if not found.</returns>
     T? Get<T>(string name, NoParamOrder npo = default, T? fallback = default, bool? required = default);
 
+    /// <summary>
+    /// Get the value of a single object of specified type - usually something complex which will only be passed in once.
+    /// </summary>
+    /// <remarks>
+    /// * New in v23.
+    /// </remarks>
+    /// <typeparam name="T">The type to retrieve.</typeparam>
+    /// <param name="npo">see [](xref:NetCode.Conventions.NamedParameters)</param>
+    /// <param name="fallback">The fallback value. If provided, the type is automatically determined.</param>
+    /// <param name="required">throw error if `name` doesn't exist, see [](xref:NetCode.Conventions.PropertiesRequired)</param>
+    /// <returns>Object of type T if found, a provided `fallback` if not found, or `null` if required is `false`.</returns>
+    /// <exception cref="ArgumentException">Thrown if the required value is missing and `required` is not explicitly `false`.</exception>
+    T? Get<T>(NoParamOrder npo = default, T? fallback = default, bool? required = default) where T : class;
+
     #endregion
 
     #region Code (new 16.05)
@@ -386,9 +400,19 @@ public interface ITypedRazorModel: IHasKeys
 
     #endregion
 
-    [PrivateApi("WIP v23")]
+    /// <summary>
+    /// Gets a service of the specified type. Either the one passed in, or a freshly generated one if none was found.
+    /// </summary>
+    /// <remarks>
+    /// * New in v23.
+    /// </remarks>
+    /// <typeparam name="TService">The type of service to retrieve.</typeparam>
+    /// <param name="name">The _optional_ name of the service as it was passed into the parameters.</param>
+    /// <param name="npo">see [](xref:NetCode.Conventions.NamedParameters)</param>
+    /// <param name="required">Whether the service is required - if `false` will return null, otherwise will create a new one if none was passed in.</param>
+    /// <returns>The service instance when available; otherwise, <see langword="null"/>.</returns>
+    /// <exception cref="ArgumentException">Thrown if no service was passed in and `required` is explicitly `true`.</exception>
     TService? GetService<TService>(string? name = default, NoParamOrder npo = default, bool? required = default) where TService : class;
 
-    [PrivateApi("WIP v23")]
-    T? Get<T>(NoParamOrder npo = default, bool? required = default) where T : class;
+
 }

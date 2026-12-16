@@ -103,14 +103,15 @@ internal class TypedRazorModel(CompileCodeHelperSpecs helperSpecs, IDictionary<s
 
     #region GetObject (new v23)
 
-    public T? Get<T>(NoParamOrder npo = default, bool? required = default) where T : class
+    public T? Get<T>(NoParamOrder npo = default, T? fallback = default, bool? required = default) where T : class
     {
         if (_paramsDictionary.Values
                 .FirstOrDefault(pair => pair?.GetType() == typeof(T)) is T found)
             return found;
 
-        if (required != true)
-            return null;
+        // If we have a clear fallback, don't make it required
+        if (required == false || (fallback != null && fallback.IsNotDefault()))
+            return fallback;
 
         var typeName = typeof(T).Name;
         var callPrefix = $"MyModel.{nameof(Get)}<{typeName}>";

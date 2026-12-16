@@ -9,4 +9,5 @@ namespace Custom.Data;
 /// <remarks>
 /// Added v23.
 /// </remarks>
+[PublicApi]
 public interface ICustomModel;
