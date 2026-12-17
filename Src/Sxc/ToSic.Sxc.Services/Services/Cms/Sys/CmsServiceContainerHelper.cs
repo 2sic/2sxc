@@ -60,6 +60,7 @@ internal class CmsServiceContainerHelper(
             tag = tag.Attr(Toolbar.Empty()
                 .Edit(entityField.Parent, tweak: b => b
                     .Icon(EditFieldIcon)
+                    .Icon(name: "action", show: false)
                     .UiFields(entityField.Name)
                 )
             );
