@@ -1,5 +1,6 @@
 ﻿using ToSic.Eav.Models;
 using ToSic.Sxc.Edit.Toolbar.Sys.ToolbarBuilder;
+using ToSic.Sys.Utils;
 
 namespace ToSic.Sxc.Edit.Toolbar.Sys;
 
@@ -22,7 +23,7 @@ public record ToolbarButtonDecorator : ModelFromEntity
     public const string KeyData = "data";
     public const string KeyNote = "note";
 
-    public const string KeyIcons = "icons";
+    //public const string KeyIcons = "icons";
 
     public string Command => GetThis("");
 
@@ -32,14 +33,38 @@ public record ToolbarButtonDecorator : ModelFromEntity
 
     public string UiIcon => GetThis("");
 
+    public string UiIconAction => GetThis("");
+    public string UiIconActionMode => GetThis("");
+
     public string UiColor=> GetThis("").Trim('#');
 
     internal string UiRuleParams()
     {
+        var iconPrimary = UiIcon;
+        var iconAction = UiIconAction;
+        if (UiIconActionMode == "reverse")
+            (iconPrimary, iconAction) = (iconAction, iconPrimary);
+
         var addOns = new
         {
-            icon = UiIcon,
-            color = UiColor
+            icon = iconPrimary,
+            color = UiColor,
+            // New v23
+            icons = UiIconActionMode.HasValue()
+                ? UiIconActionMode switch
+                {
+                    "false" => new
+                    {
+                        // The key "action" is important.
+                        action = UiIconActionMode,
+                    },
+                    _ => new
+                    {
+                        // The key "action" is important.
+                        action = iconAction,
+                    }
+                }
+                : null,
         };
 
         return ToolbarBuilderUtilities.GetUi2Url()
