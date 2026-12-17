@@ -399,32 +399,8 @@
               <!-- v9.0.0.0 -->
               <version>9.0.24.52809</version>
             </assembly>
-            <!-- Microsoft.Extensions.Primitives transitive dependency -->
-            <!-- Microsoft.Extensions.Logging.Abstractions transitive dependency -->
-            <!-- System.Text.Encodings.Web transitive dependency -->
-            <!-- ToSic.Imageflow.Dnn -->
-            <assembly>
-              <name>System.Memory.dll</name>
-              <!-- v4.0.1.2 -->
-              <version>4.6.31308.01</version>
-            </assembly>
-            <!-- System.Memory transitive dependency -->
-            <!-- System.Text.Json transitive dependency -->
-            <assembly>
-              <name>System.Numerics.Vectors.dll</name>
-              <!-- v4.1.4.0 -->
-              <version>4.6.26515.06</version>
-            </assembly>
-            <!-- Microsoft.EntityFrameworkCore.DependencyInjection transitive dependency -->
-            <!-- Microsoft.Extensions.Primitives transitive dependency -->
-            <!-- System.Memory transitive dependency -->
-            <!-- System.Text.Json transitive dependency -->
-            <!-- System.Text.Encodings.Web transitive dependency -->
-            <assembly>
-              <name>System.Runtime.CompilerServices.Unsafe.dll</name>
-              <!-- v6.0.0.0 -->
-              <version>6.0.21.52210</version>
-            </assembly>
+            <!-- DNN 10.1+ supplies System.Memory, System.Numerics.Vectors and System.Runtime.CompilerServices.Unsafe
+                 and owns their binding redirects. Keep them out of both copy lists and this manifest. -->
             <!-- System.Text.Json transitive dependency -->
             <assembly>
               <name>System.Text.Encodings.Web.dll</name>

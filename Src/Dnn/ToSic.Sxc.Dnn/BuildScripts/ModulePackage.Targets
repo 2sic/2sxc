@@ -143,9 +143,6 @@
       <AssemblyInclude Include="$(OutDir)\System.Diagnostics.DiagnosticSource.dll" />
       <AssemblyInclude Include="$(OutDir)\System.Interactive.Async.dll" />
       <AssemblyInclude Include="$(OutDir)\System.IO.Pipelines.dll" />
-      <AssemblyInclude Include="$(OutDir)\System.Memory.dll" />
-      <AssemblyInclude Include="$(OutDir)\System.Numerics.Vectors.dll" />
-      <AssemblyInclude Include="$(OutDir)\System.Runtime.CompilerServices.Unsafe.dll" />
       <AssemblyInclude Include="$(OutDir)\System.Text.Encodings.Web.dll" />
       <AssemblyInclude Include="$(OutDir)\System.Text.Json.dll" />
       <AssemblyInclude Include="$(OutDir)\System.ValueTuple.dll" />

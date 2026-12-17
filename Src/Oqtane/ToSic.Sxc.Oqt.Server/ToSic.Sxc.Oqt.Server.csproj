@@ -84,16 +84,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!--
-      Oqtane.Server registers the OpenID Connect and OAuth2 handlers and supplies their runtime
-      assemblies. 2sxc uses no OpenIdConnect APIs directly, so rely on Oqtane.Server's transitive
-      Microsoft.AspNetCore.Authentication.OpenIdConnect reference (10.0.8 with Oqtane 10.2.0).
-
-      A direct reference to 10.0.16 would pull in IdentityModel 8.19.2 and the vulnerable
-      Microsoft.Bcl.Cryptography 10.0.2 (NU1903, https://github.com/advisories/GHSA-jhxf-6qff-p2jg).
-      The 2sxc installer leaves these assemblies to Oqtane. If 2sxc starts using these APIs directly,
-      check the restored versions and retest both sign-in flows on the minimum Oqtane host.
-    -->
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.16" /><!-- from Oqtane.Server.csproj -->
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.16" /><!-- from Oqtane.Server.csproj -->
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="10.0.16" />
