@@ -2407,7 +2407,9 @@
                   "Query": "1454db62-f29f-4471-b2a5-5bd82817580a",
                   "StreamName": "cb87841b-d687-43ab-be67-cdb810a69e3a",
                   "Value": "0ee078ec-ee4d-41a0-b6b6-ffcdfa90f4eb",
-                  "Label": "a3489bc4-6f3c-4e84-a825-2476b0ae4c32"
+                  "Label": "a3489bc4-6f3c-4e84-a825-2476b0ae4c32",
+                  "GroupAdvanced": "bc979a50-4842-4750-8ce2-a63fd19e23f9",
+                  "QueryParameters": "840c14e7-78ec-4f0b-9e1a-b6b2b9b7071d"
                 }
               },
               "Attributes": {
@@ -6793,7 +6795,9 @@
                   "Query": "1454db62-f29f-4471-b2a5-5bd82817580a",
                   "StreamName": "cb87841b-d687-43ab-be67-cdb810a69e3a",
                   "Value": "0ee078ec-ee4d-41a0-b6b6-ffcdfa90f4eb",
-                  "Label": "a3489bc4-6f3c-4e84-a825-2476b0ae4c32"
+                  "Label": "a3489bc4-6f3c-4e84-a825-2476b0ae4c32",
+                  "GroupAdvanced": "bc979a50-4842-4750-8ce2-a63fd19e23f9",
+                  "QueryParameters": "840c14e7-78ec-4f0b-9e1a-b6b2b9b7071d"
                 }
               },
               "Attributes": {
@@ -8474,8 +8478,28 @@
                 "IsTitle": true,
                 "Metadata": [
                   {
+                    "Id": 150882,
+                    "Version": 1,
+                    "Guid": "dce4d52e-4be4-4662-ae61-0595fb89c53a",
+                    "Type": {
+                      "Id": "@String",
+                      "Name": "@String"
+                    },
+                    "Attributes": {
+                      "String": {
+                        "DropdownValues": {
+                          "en-us": ""
+                        },
+                        "InputType": {
+                          "en-us": ""
+                        }
+                      }
+                    },
+                    "Owner": "dnn:userid=41"
+                  },
+                  {
                     "Id": 150878,
-                    "Version": 5,
+                    "Version": 7,
                     "Guid": "3bcbb4da-0920-4584-8b73-f0a8d6cf8345",
                     "Type": {
                       "Id": "@All",
@@ -8496,7 +8520,7 @@
                           "en-us": "Command"
                         },
                         "Notes": {
-                          "en-us": "<p>The command / button this config is for.</p>"
+                          "en-us": "<p>The command(s) / button(s) this config is for.</p>"
                         },
                         "Placeholder": {
                           "en-us": ""
@@ -8534,28 +8558,8 @@
                     "Owner": "dnn:userid=41"
                   },
                   {
-                    "Id": 150882,
-                    "Version": 1,
-                    "Guid": "dce4d52e-4be4-4662-ae61-0595fb89c53a",
-                    "Type": {
-                      "Id": "@String",
-                      "Name": "@String"
-                    },
-                    "Attributes": {
-                      "String": {
-                        "DropdownValues": {
-                          "en-us": ""
-                        },
-                        "InputType": {
-                          "en-us": ""
-                        }
-                      }
-                    },
-                    "Owner": "dnn:userid=41"
-                  },
-                  {
                     "Id": 185424,
-                    "Version": 1,
+                    "Version": 3,
                     "Guid": "7afa9fdf-5c7a-4815-8fcc-bacefde345cf",
                     "Type": {
                       "Id": "@string-dropdown-query",
@@ -8587,7 +8591,7 @@
                       },
                       "Boolean": {
                         "AllowMultiValue": {
-                          "en-us": false
+                          "en-us": true
                         },
                         "EnableEdit": {
                           "en-us": true
@@ -9642,10 +9646,54 @@
             ],
             "Attributes": [
               {
+                "Name": "Title",
+                "Type": "String",
+                "InputType": "string-default",
+                "IsTitle": true,
+                "Metadata": [
+                  {
+                    "Id": 185468,
+                    "Version": 1,
+                    "Guid": "c5655c1a-9e72-4f91-aca8-437ad48cd79c",
+                    "Type": {
+                      "Id": "@All",
+                      "Name": "@All"
+                    },
+                    "Attributes": {
+                      "String": {
+                        "InputType": {
+                          "*": "string-default"
+                        },
+                        "Name": {
+                          "*": "Title"
+                        }
+                      },
+                      "Entity": {
+                        "Errors": {
+                          "*": []
+                        },
+                        "Formulas": {
+                          "*": []
+                        },
+                        "Warnings": {
+                          "*": []
+                        }
+                      },
+                      "Boolean": {
+                        "VisibleInEditUI": {
+                          "*": true
+                        }
+                      }
+                    },
+                    "Owner": "unknown"
+                  }
+                ]
+              },
+              {
                 "Name": "GroupSave",
                 "Type": "Empty",
                 "InputType": "empty-default",
-                "IsTitle": true,
+                "IsTitle": false,
                 "Metadata": [
                   {
                     "Id": 184346,
@@ -10205,7 +10253,9 @@
                   "Query": "1454db62-f29f-4471-b2a5-5bd82817580a",
                   "StreamName": "cb87841b-d687-43ab-be67-cdb810a69e3a",
                   "Value": "0ee078ec-ee4d-41a0-b6b6-ffcdfa90f4eb",
-                  "Label": "a3489bc4-6f3c-4e84-a825-2476b0ae4c32"
+                  "Label": "a3489bc4-6f3c-4e84-a825-2476b0ae4c32",
+                  "GroupAdvanced": "bc979a50-4842-4750-8ce2-a63fd19e23f9",
+                  "QueryParameters": "840c14e7-78ec-4f0b-9e1a-b6b2b9b7071d"
                 }
               },
               "Attributes": {
@@ -10267,7 +10317,9 @@
               "Query": "1454db62-f29f-4471-b2a5-5bd82817580a",
               "StreamName": "cb87841b-d687-43ab-be67-cdb810a69e3a",
               "Value": "0ee078ec-ee4d-41a0-b6b6-ffcdfa90f4eb",
-              "Label": "a3489bc4-6f3c-4e84-a825-2476b0ae4c32"
+              "Label": "a3489bc4-6f3c-4e84-a825-2476b0ae4c32",
+              "GroupAdvanced": "bc979a50-4842-4750-8ce2-a63fd19e23f9",
+              "QueryParameters": "840c14e7-78ec-4f0b-9e1a-b6b2b9b7071d"
             }
           },
           "Attributes": {
