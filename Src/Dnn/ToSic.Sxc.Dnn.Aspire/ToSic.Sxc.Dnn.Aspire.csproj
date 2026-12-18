@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../SharedImports/CsProj.Props/TargetFrameworkAndCSharp-NetFramework.props" />
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web" />
+    <PackageReference Include="DotNetNuke.DependencyInjection" Version="10.3.3" ExcludeAssets="runtime" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="8.0.0" ExcludeAssets="runtime" />
+    <PackageReference Include="Serilog" Version="4.2.0" />
+    <PackageReference Include="Serilog.Sinks.OpenTelemetry" Version="4.2.0" />
+  </ItemGroup>
+
+  <Import Project="../ToSic.Sxc.Dnn/BuildScripts/LoadBuildConfig.Targets" Condition="'$(Configuration)' == 'Debug'" />
+  <Import Project="../../Integration/Aspire/CopyAspireDemo.targets" />
+
+  <Target Name="GetAspireHosts" DependsOnTargets="BuildConfigTarget">
+    <ItemGroup>
+      <DnnRoot Include="$(DnnTargets)" />
+      <AspireHost Include="@(DnnRoot->'%(Identity)bin\DotNetNuke.dll')" />
+      <!-- OTLP uses HTTP. DNN still needs Grpc.Core.Api when it scans the Serilog sink's types. -->
+      <AspireDependency Include="Google.Protobuf.dll;Grpc.Core.Api.dll;System.Threading.Channels.dll" />
+      <AspireDependency Include="Serilog.dll;Serilog.Sinks.OpenTelemetry.dll" />
+    </ItemGroup>
+  </Target>
+</Project>

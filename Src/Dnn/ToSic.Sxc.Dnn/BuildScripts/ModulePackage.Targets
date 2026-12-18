@@ -110,9 +110,11 @@
     </ItemGroup>
 
     <ItemGroup>
-      <!-- Global / Shared 2sxc and EAV DLLs-->
-      <AssemblyInclude Include="$(OutDir)\ToSic.Sxc.*.dll" Exclude="ToSic.Sxc.Dnn.Enterprise.dll"/>
-      <AssemblyHelper Include="$(OutDir)\ToSic.Sxc.*.pdb" Exclude="ToSic.Sxc.Dnn.Enterprise.pdb"/>
+      <!-- Global / Shared 2sxc and EAV DLLs -->
+      <AssemblyInclude Include="$(OutDir)\ToSic.Sxc.*.dll"
+                       Exclude="**\ToSic.Sxc.Dnn.Enterprise.dll;**\ToSic.Tutorial.DataSource.Basic.dll;**\ToSic.Sxc.*.Aspire.dll" />
+      <AssemblyHelper Include="$(OutDir)\ToSic.Sxc.*.pdb"
+                      Exclude="**\ToSic.Sxc.Dnn.Enterprise.pdb;**\ToSic.Tutorial.DataSource.Basic.pdb;**\ToSic.Sxc.*.Aspire.pdb" />
       <AssemblyInclude Include="$(OutDir)\ToSic.Eav.*.dll" />
       <AssemblyHelper Include="$(OutDir)\ToSic.Eav.*.pdb" />
       <AssemblyInclude Include="$(OutDir)\ToSic.Lib.*.dll" />
@@ -121,7 +123,8 @@
       <AssemblyHelper Include="$(OutDir)\ToSic.Sys.*.pdb" />
 
       <!-- XML documentation -->
-      <AssemblyDocumentation Include="$(OutDir)\ToSic.*.xml" />
+      <AssemblyDocumentation Include="$(OutDir)\ToSic.*.xml"
+                             Exclude="**\ToSic.Sxc.Dnn.Enterprise.xml;**\ToSic.Tutorial.DataSource.Basic.xml;**\ToSic.Sxc.*.Aspire.xml" />
 
       <!-- 2sxc 13+ netstandard2.0/framework 4.7.2 assemblies -->
       <DependencyInclude Include="$(OutDir)\Microsoft.Bcl.AsyncInterfaces.dll" />
@@ -175,8 +178,8 @@
     <!-- Run the modification task for each documentation file -->
     <ModifyXmlDocumentation XmlDocumentationPath="%(AssemblyDocumentation.Identity)" />
 
-    <!-- A failed earlier package build may have left the now host-provided assembly behind. -->
-    <Delete Files="$(TempPackageFolder)\bin\System.Buffers.dll" />
+    <!-- ZipDirectory includes every file left in staging, even after an interrupted build. -->
+    <RemoveDir Directories="$(TempPackageFolder);$(TempPackageResourcesFolder);$(TempPackagePdbFolder)" />
     <Copy SourceFiles="@(AssemblyInclude)" DestinationFolder="$(TempPackageFolder)\bin" />
     <Copy SourceFiles="@(AssemblyHelper)" DestinationFolder="$(TempPackagePdbFolder)\bin" />
     <Copy SourceFiles="@(AssemblyDocumentation)" DestinationFolder="$(TempPackagePdbFolder)\bin" />
