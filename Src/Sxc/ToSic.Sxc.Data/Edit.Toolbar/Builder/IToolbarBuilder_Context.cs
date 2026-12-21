@@ -91,7 +91,18 @@ public partial interface IToolbarBuilder
     /// </remarks>
     IToolbarBuilder Group(string? name = null);
 
-    [PrivateApi("WIP v23")]
+    /// <summary>
+    /// Branch the toolbar based on a specific condition.
+    /// </summary>
+    /// <remarks>
+    /// New v23
+    /// </remarks>
+    /// <param name="condition">The condition (bool).</param>
+    /// <param name="npo">see [](xref:NetCode.Conventions.NamedParameters)</param>
+    /// <param name="ifTrue">Continuation if the condition was true (optional).</param>
+    /// <param name="ifFalse">Continuation if the condition was false (optional).</param>
+    /// <returns></returns>
+    [WorkInProgressApi("WIP v23")]
     IToolbarBuilder Branch(
         bool condition,
         NoParamOrder npo = default,
