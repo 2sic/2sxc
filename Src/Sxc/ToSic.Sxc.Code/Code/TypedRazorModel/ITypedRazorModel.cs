@@ -69,6 +69,20 @@ public interface ITypedRazorModel: IHasKeys
     /// <returns>Object of type T if found, `null` if not found.</returns>
     T? Get<T>(string name, NoParamOrder npo = default, T? fallback = default, bool? required = default);
 
+    /// <summary>
+    /// Get the value of a single object of specified type - usually something complex which will only be passed in once.
+    /// </summary>
+    /// <remarks>
+    /// * New in v23.
+    /// </remarks>
+    /// <typeparam name="T">The type to retrieve.</typeparam>
+    /// <param name="npo">see [](xref:NetCode.Conventions.NamedParameters)</param>
+    /// <param name="fallback">The fallback value. If provided, the type is automatically determined.</param>
+    /// <param name="required">throw error if `name` doesn't exist, see [](xref:NetCode.Conventions.PropertiesRequired)</param>
+    /// <returns>Object of type T if found, a provided `fallback` if not found, or `null` if required is `false`.</returns>
+    /// <exception cref="ArgumentException">Thrown if the required value is missing and `required` is not explicitly `false`.</exception>
+    T? Get<T>(NoParamOrder npo = default, T? fallback = default, bool? required = default) where T : class;
+
     #endregion
 
     #region Code (new 16.05)
@@ -77,6 +91,12 @@ public interface ITypedRazorModel: IHasKeys
     /// Get code forwarded to the current razor.
     /// Code was usually created in the caller using `GetCode(...)` and may need to be passed around.
     /// </summary>
+    /// <remarks>>
+    /// IMPORTANT
+    /// As of 2026-12 it's used extensively in the tutorials for background plumbing.
+    /// This is probably the most - and possibly only use case.
+    /// We removed all in 2026-12-11, so we will probably drop it here soon as well.
+    /// </remarks>
     /// <param name="name">Property name on the passed in data object</param>
     /// <param name="npo">see [](xref:NetCode.Conventions.NamedParameters)</param>
     /// <param name="fallback">A fallback to use if not found - not commonly used here.</param>
@@ -86,6 +106,7 @@ public interface ITypedRazorModel: IHasKeys
     /// </param>
     /// <returns>The resulting object is `dynamic` which is necessary for making calls to methods etc.</returns>
     /// <remarks>New in 16.05</remarks>
+    [PrivateApi("Deprecated in v22.03 - I don't think there is use for this; hide for now; remove ca. v23 or v24")]
     dynamic? Code(string name, NoParamOrder npo = default, object? fallback = default, bool? required = default);
 
     #endregion
@@ -378,5 +399,20 @@ public interface ITypedRazorModel: IHasKeys
         IEnumerable<IHtmlTag>? fallback = default, bool? required = default);
 
     #endregion
+
+    /// <summary>
+    /// Gets a service of the specified type. Either the one passed in, or a freshly generated one if none was found.
+    /// </summary>
+    /// <remarks>
+    /// * New in v23.
+    /// </remarks>
+    /// <typeparam name="TService">The type of service to retrieve.</typeparam>
+    /// <param name="name">The _optional_ name of the service as it was passed into the parameters.</param>
+    /// <param name="npo">see [](xref:NetCode.Conventions.NamedParameters)</param>
+    /// <param name="required">Whether the service is required - if `false` will return null, otherwise will create a new one if none was passed in.</param>
+    /// <returns>The service instance when available; otherwise, <see langword="null"/>.</returns>
+    /// <exception cref="ArgumentException">Thrown if no service was passed in and `required` is explicitly `true`.</exception>
+    TService? GetService<TService>(string? name = default, NoParamOrder npo = default, bool? required = default) where TService : class;
+
 
 }

@@ -1,6 +1,6 @@
 ﻿using ToSic.Eav.Security.Files;
 
-namespace ToSic.Sxc.Tests.Adam;
+namespace ToSic.Sxc.Adam;
 
 
 public class AdamSecurity

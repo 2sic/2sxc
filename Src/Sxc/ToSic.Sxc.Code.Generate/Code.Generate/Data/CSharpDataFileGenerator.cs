@@ -10,7 +10,7 @@ internal class CSharpDataFileGenerator(ILog parentLog): HelperBase(parentLog, "G
     public IGeneratedFileSet[] Generate(FileGeneratorSpecs genSpecs, CSharpCodeSpecs specs, IUser user, string setName, ICSharpCodeFragmentGenerator fragmentGenerator)
     {
         var classFiles = specs.ExportedContentTypes
-            .Select(t => Generate(fragmentGenerator, new(specs, t, user.Name, BaseName: (t.Name ?? "").Replace("-", ""))))
+            .Select(t => Generate(fragmentGenerator, new(specs, t, /*user.Name, user.Id,*/ BaseName: (t.Name ?? "").Replace("-", ""))))
             .OfType<GeneratedDataModel>() // Ensure no null files are added
             .ToListOpt();
 

@@ -80,12 +80,30 @@ public interface ITweakButton
     /// <returns></returns>
     ITweakButton Group(string value);
 
+    ///// <summary>
+    ///// Set the icon for this button.
+    ///// </summary>
+    ///// <param name="value">One of a few predefined names, or an SVG string.</param>
+    ///// <param name="npo">see [](xref:NetCode.Conventions.NamedParameters)</param>
+    ///// <param name="name">Experimental - icon name</param>
+    ///// <returns></returns>
+    //ITweakButton Icon(string value);
+
     /// <summary>
     /// Set the icon for this button.
     /// </summary>
-    /// <param name="value">One of a few predefined names, or a SVG string.</param>
+    /// <remarks>
+    /// * Enhanced in v23 to also support icon names, but should be regarded as WIP and experimental.
+    /// </remarks>
+    /// <param name="value">One of a few predefined names, or an SVG string.</param>
+    /// <param name="npo">see [](xref:NetCode.Conventions.NamedParameters)</param>
+    /// <param name="name">Experimental - icon name</param>
     /// <returns></returns>
-    ITweakButton Icon(string value);
+    ITweakButton Icon(
+        string? value = default,
+        NoParamOrder npo = default,
+        string? name = default,
+        bool? show = default);
 
     /// <summary>
     /// Set one or more classes on the button.

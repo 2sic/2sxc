@@ -42,7 +42,7 @@ public class AppPartsController : ControllerBase, IHasLog, IAppPartsController
     public IActionResult Export(int zoneId, int appId, string contentTypeIdsString, string entityIdsString, string templateIdsString)
         => Real
             .Export(zoneId: zoneId, appId: appId, contentTypeIdsString: contentTypeIdsString, entityIdsString: entityIdsString, templateIdsString: templateIdsString)
-            .ToHttpResponse();
+            .ToHttpResponse(this);
 
 
     /// <inheritdoc />

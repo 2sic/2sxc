@@ -1,37 +1,13 @@
-﻿using System.Collections.Immutable;
-using ToSic.Eav.Apps.Sys;
+﻿using ToSic.Eav.Apps.Sys;
 using ToSic.Eav.Context.Sys.ZoneCulture;
-using ToSic.Eav.DataSource.Query.Sys;
-using ToSic.Sxc.Blocks.Sys.Views;
+using ToSic.Eav.Data.Sys.Entities;
 
 namespace ToSic.Sxc.Blocks.Sys.Work;
 
 [ShowApiWhenReleased(ShowApiMode.Never)]
-public class WorkBlocks(IZoneCultureResolver cultureResolver, Generator<QueryDefinitionFactory> qDefBuilder, AppDataChain<WorkEntities> workEntities)
-    : ServiceWithSetup<IAppDataContext>("SxS.Blocks", connect: [cultureResolver, qDefBuilder, workEntities])
+public class WorkBlocks(IZoneCultureResolver cultureResolver)
+    : ServiceWithSetup<IAppDataContext>("SxS.Blocks", connect: [cultureResolver])
 {
-
-    private IImmutableList<IEntity> GetContentGroups()
-        => workEntities.New(MyOptions).Get(AppConstants.ContentGroupTypeName).ToImmutableOpt();
-
-    public ICollection<BlockConfiguration> AllWithView()
-    {
-        var appIdentity = MyOptions.PureIdentity();
-        return GetContentGroups()
-            .Select(b =>
-            {
-                var templateGuid = b.Children(ViewParts.ViewFieldInContentBlock)
-                    .FirstOrDefault()
-                    ?.EntityGuid;
-                return templateGuid != null
-                    ? new { Entity = b, ViewGuid = templateGuid }
-                    : null;
-            })
-            .Where(p => p != null)
-            .Select(p => new BlockConfiguration(p!.Entity, appIdentity, null, qDefBuilder, cultureResolver.CurrentCultureCode, Log))
-            .ToListOpt();
-    }
-
     /// <summary>
     /// 
     /// </summary>
@@ -39,36 +15,48 @@ public class WorkBlocks(IZoneCultureResolver cultureResolver, Generator<QueryDef
     public BlockConfiguration GetBlockConfig(Guid contentGroupGuid)
     {
         var l = Log.Fn<BlockConfiguration>($"get CG#{contentGroupGuid}");
-        var groupEntity = GetContentGroups().GetOne(contentGroupGuid);
+        var groupEntity = MyOptions.AppReader.List
+            .TryGetOne(contentGroupGuid)
+            .KeepIfTypeIs(AppConstants.ContentGroupTypeName);
         var found = groupEntity != null;
-        return l.Return(found
-                ? new BlockConfiguration(groupEntity, MyOptions, null, qDefBuilder, cultureResolver.CurrentCultureCode, Log)
-                    .ThrowIfMissingData()
-                : new(null, MyOptions, null, qDefBuilder, cultureResolver.CurrentCultureCode, Log)
-                {
-                    DataIsMissing = true
-                },
-            found ? "found" : "missing");
+        var result = found
+            ? new BlockConfiguration(entity: groupEntity,
+                    appIdentity: MyOptions,
+                    previewViewEntity: null,
+                    languageCode: cultureResolver.CurrentCultureCode,
+                    parentLog: Log)
+            : new(entity: null,
+                appIdentity: MyOptions,
+                previewViewEntity: null,
+                languageCode: cultureResolver.CurrentCultureCode,
+                parentLog: Log)
+            {
+                DataIsMissing = true
+            };
+        return l.Return(result, found ? "found" : "missing");
     }
 
 
     public BlockConfiguration GetOrGeneratePreviewConfig(IBlockIdentifier blockId)
     {
-        var l = Log.Fn<BlockConfiguration>($"grp#{blockId.Guid}, preview#{blockId.PreviewView}");
+        var l = Log.Fn<BlockConfiguration>($"grp#{blockId.Guid}, preview#{blockId.PreviewViewGuid}");
         // Return a "faked" ContentGroup if it does not exist yet (with the preview templateId)
         var createTempBlockForPreview = blockId.Guid == Guid.Empty;
         l.A($"{nameof(createTempBlockForPreview)}:{createTempBlockForPreview}");
         var result = createTempBlockForPreview
-            ? new(null,
-                MyOptions,
-                MyOptions.Data.List.GetOne(blockId.PreviewView),
-                qDefBuilder,
-                cultureResolver.CurrentCultureCode,
-                Log
+            ? new(entity: null,
+                appIdentity: MyOptions,
+                previewViewEntity: MyOptions.Data.List.TryGetOne(blockId.PreviewViewGuid),
+                languageCode: cultureResolver.CurrentCultureCode,
+                parentLog: Log
             )
-            : GetBlockConfig(blockId.Guid);
-        result.BlockIdentifierOrNull = blockId;
+            {
+                BlockIdentifierOrNull = blockId
+            }
+            : GetBlockConfig(blockId.Guid) with
+            {
+                BlockIdentifierOrNull = blockId,
+            };
         return l.Return(result);
     }
-
 }

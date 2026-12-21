@@ -56,7 +56,7 @@ public class EntityController : DnnApiController, IEntityController
     public HttpResponseMessage Json(int appId, int id, string prefix, bool withMetadata)
     {
         SysHlp.PublishContext(Request, new(TryBlock: true, TryApp: true, AppId: appId), Log);
-        return Real.Json(appId, id, prefix, withMetadata).ToHttpResponse();
+        return Real.Json(appId, id, prefix, withMetadata).ToHttpResponse(this);
     }
 
 
@@ -75,7 +75,7 @@ public class EntityController : DnnApiController, IEntityController
     {
         SysHlp.PublishContext(Request, new(TryBlock: true, TryApp: true, AppId: appId), Log);
         return Real.Download(appId, language, defaultLanguage, contentType, recordExport, resourcesReferences,
-            languageReferences, selectedIds).ToHttpResponse();
+            languageReferences, selectedIds).ToHttpResponse(this);
     }
 
 

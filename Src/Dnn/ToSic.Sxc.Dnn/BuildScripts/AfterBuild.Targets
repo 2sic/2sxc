@@ -62,9 +62,6 @@
       <DependeciesInclude Include="$(MSBuildProjectDirectory)\bin\System.Diagnostics.DiagnosticSource.dll" />
       <DependeciesInclude Include="$(MSBuildProjectDirectory)\bin\System.Interactive.Async.dll" />
       <DependeciesInclude Include="$(MSBuildProjectDirectory)\bin\System.IO.Pipelines.dll" />
-      <DependeciesInclude Include="$(MSBuildProjectDirectory)\bin\System.Memory.dll" />
-      <DependeciesInclude Include="$(MSBuildProjectDirectory)\bin\System.Numerics.Vectors.dll" />
-      <DependeciesInclude Include="$(MSBuildProjectDirectory)\bin\System.Runtime.CompilerServices.Unsafe.dll" />
       <DependeciesInclude Include="$(MSBuildProjectDirectory)\bin\System.Text.Encodings.Web.dll" />
       <DependeciesInclude Include="$(MSBuildProjectDirectory)\bin\System.Text.Json.dll" />
       <DependeciesInclude Include="$(MSBuildProjectDirectory)\bin\System.Threading.Tasks.Extensions.dll" />

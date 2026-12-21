@@ -1,6 +1,6 @@
 ﻿using static ToSic.Sxc.Edit.Toolbar.Sys.ToolbarConstants;
 
-namespace ToSic.Sxc.Tests.ServicesTests.ToolbarService;
+namespace ToSic.Sxc.Edit.TweakButtonTests;
 
 
 public class TweakButtonColor: TweakButtonTestsBase

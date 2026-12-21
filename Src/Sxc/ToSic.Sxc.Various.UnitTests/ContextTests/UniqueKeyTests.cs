@@ -2,7 +2,7 @@
 using static ToSic.Sxc.Services.UniqueKeysServices;
 #pragma warning disable xUnit1026
 
-namespace ToSic.Sxc.Tests.ContextTests;
+namespace ToSic.Sxc.ContextTests;
 
 
 public class UniqueKeyTests

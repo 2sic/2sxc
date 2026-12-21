@@ -15,18 +15,22 @@ internal class TypedQuery(DataSourceBase.Dependencies services, LazySvc<QueryFac
 
     #endregion
 
-    /// <inheritdoc />
     IEnumerable<T>? ITypedQuery.GetAll<T>(NoParamOrder npo, string? typeName, bool nullIfNotFound)
         => ToTypedHelper.GetAllShared<T>(typeName, nullIfNotFound, useDefaultIfNameNotSetAndNotFound: true);
 
-    /// <inheritdoc />
     T? ITypedQuery.GetOne<T>(int id, NoParamOrder npo, bool skipTypeCheck)
         where T : class
-        => ToTypedHelper.GetOne<T>(id, npo, skipTypeCheck);
+        => ToTypedHelper.GetOne<T>(id: id, skipTypeCheck: skipTypeCheck);
 
-    /// <inheritdoc />
     T? ITypedQuery.GetOne<T>(Guid guid, NoParamOrder npo, bool skipTypeCheck)
         where T : class
-        => ToTypedHelper.GetOne<T>(guid, npo, skipTypeCheck);
+        => ToTypedHelper.GetOne<T>(guid: guid, skipTypeCheck: skipTypeCheck);
 
+    T? ITypedQuery.TryGetOne<T>(int? id, NoParamOrder npo, bool skipTypeCheck)
+        where T : class
+        => id == null ? null : ToTypedHelper.TryGetOne<T>(id.Value, skipTypeCheck);
+
+    T? ITypedQuery.TryGetOne<T>(Guid? guid, NoParamOrder npo, bool skipTypeCheck)
+        where T : class
+        => guid == null ? null : ToTypedHelper.TryGetOne<T>(guid.Value, skipTypeCheck);
 }

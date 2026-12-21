@@ -16,7 +16,8 @@ namespace ToSic.Sxc.Code;
 /// <param name="paramsDictionary"></param>
 [PrivateApi]
 [ShowApiWhenReleased(ShowApiMode.Never)]
-internal class TypedRazorModel(CompileCodeHelperSpecs helperSpecs, IDictionary<string, object?>? paramsDictionary) : ITypedRazorModel
+internal class TypedRazorModel(CompileCodeHelperSpecs helperSpecs, IDictionary<string, object?>? paramsDictionary)
+    : ITypedRazorModel
 {
     private readonly IDictionary<string, object?> _paramsDictionary = paramsDictionary?.ToInvariant()
                                                                       ?? new Dictionary<string, object?>();
@@ -83,16 +84,127 @@ internal class TypedRazorModel(CompileCodeHelperSpecs helperSpecs, IDictionary<s
         if (required == false)
             return null;
 
-        var call = $"{nameof(TypedRazorModel)}.{method}(\"{name}\")";
-        var callReqFalse = call.Replace(")", ", required: false)");
-        throw new ArgumentException($@"Tried to get parameter with {call} but parameter '{name}' not provided. 
-Either change the calling Html.Partial(""{helperSpecs.CodeFileName}"", {{ {name} = ... }} ) or use {callReqFalse} to make it optional.", nameof(name));
+        var requiredOnCall = required == null
+            ? ""
+            : ", required: true";
+        var call = $"MyModel.{method}(\"{name}\"{requiredOnCall})";
+        var callReqFalse = $"MyModel.{method}(\"{name}\", required: false)";
+        throw new ArgumentException($$"""
+                                      Tried to get value with {{call}} but required value '{{name}}' is missing. 
+                                      Either change the calling Html.Partial("{{helperSpecs.CodeFileName}}", { {{name}} = ... } )
+                                      or use {{callReqFalse}} to make it optional.
+                                      """, nameof(name));
     }
 
     #endregion
 
     public dynamic? Code(string name, NoParamOrder npo = default, object? fallback = default, bool? required = default)
         => GetInternal(name: name, fallback: fallback, fallbackAsObj: fallback, required: required);
+
+    #region GetObject (new v23)
+
+    public T? Get<T>(NoParamOrder npo = default, T? fallback = default, bool? required = default) where T : class
+    {
+        if (_paramsDictionary.Values
+                .FirstOrDefault(pair => pair?.GetType() == typeof(T)) is T found)
+            return found;
+
+        // If we have a clear fallback, don't make it required
+        if (required == false || (fallback != null && fallback.IsNotDefault()))
+            return fallback;
+
+        var typeName = typeof(T).Name;
+        var callPrefix = $"MyModel.{nameof(Get)}<{typeName}>";
+        var callReqName = $"{callPrefix}(\"someName\")";
+        var callReqNull = $"{callPrefix}()";
+        var callReqTrue = $"{callPrefix}(required: true)";
+        var callReqFalse = $"{callPrefix}(required: false)";
+        throw new ArgumentException($$"""
+                                      Tried to get value with {{(required == true ? callReqTrue : callReqNull)}} but required value of type '{{typeName}}' is missing. 
+                                      Either change the calling Html.Partial("{{helperSpecs.CodeFileName}}", { theServiceYouWant, ... } ),
+                                      or use {{callReqFalse}} to make it return null,
+                                      or use {{callReqName}} to get it by name.
+                                      """, nameof(T));
+    }
+
+    #endregion
+
+    #region GetService (new v23)
+
+    public TService? GetService<TService>(string? name = default, NoParamOrder npo = default, bool? required = default) where TService : class
+    {
+        if (name.HasValue())
+            return GetInternal<TService>(name, fallback: null!, fallbackAsObj: null, required: required);
+
+        if (_paramsDictionary.Values
+                .FirstOrDefault(pair => pair?.GetType() == typeof(TService)) is TService found)
+            return found;
+
+        switch (required)
+        {
+            case false:
+                return null;
+            case null:
+                return helperSpecs.ExCtx.GetService<TService>(reuse: true);
+        }
+
+        var typeName = typeof(TService).Name;
+        var callPrefix = $"MyModel.{nameof(GetService)}<{typeName}>";
+        var callReqNull = name.HasValue()
+            ? $"{callPrefix}(\"{name}\")"
+            : $"{callPrefix}()";
+        var callReqTrue = name.HasValue()
+            ? $"{callPrefix}(\"{name}\", required: true)"
+            : $"{callPrefix}(required: true)";
+        var callReqFalse = name.HasValue()
+            ? $"{callPrefix}(\"{name}\", required: false)"
+            : $"{callPrefix}(required: false)";
+        throw new ArgumentException($$"""
+                                      Tried to get value with {{callReqTrue}} but required value of type '{{typeName}}' is missing. 
+                                      Either change the calling Html.Partial("{{helperSpecs.CodeFileName}}", { theServiceYouWant, ... } ),
+                                      user {{callReqNull}} to get it automatically if not found
+                                      or use {{callReqFalse}} to make it return null.
+                                      """, nameof(TService));
+
+    }
+
+    private T? GetServiceInternal<T>(string? name, bool? required, bool autoGetService, [CallerMemberName] string? method = default) where T : class
+    {
+        if (name.HasValue())
+            return GetInternal<T>(name, fallback: null!, fallbackAsObj: null, required: required, method: method);
+
+        if (_paramsDictionary.Values
+                .FirstOrDefault(pair => pair?.GetType() == typeof(T)) is T found)
+            return found;
+
+        switch (required)
+        {
+            case false:
+                return null;
+            case null when autoGetService:
+                return helperSpecs.ExCtx.GetService<T>(reuse: true);
+        }
+
+        var callPrefix = $"MyModel.{method}<{typeof(T).Name}>";
+        var callReqNull = name.HasValue()
+            ? $"{callPrefix}(\"{name}\")"
+            : $"{callPrefix}()";
+        var callReqTrue = name.HasValue()
+            ? $"{callPrefix}(\"{name}\", required: true)"
+            : $"{callPrefix}(required: true)";
+        var callReqFalse = name.HasValue()
+            ? $"{callPrefix}(\"{name}\", required: false)"
+            : $"{callPrefix}(required: false)";
+        throw new ArgumentException($$"""
+                                      Tried to get value with {{callReqTrue}} but required value '{{name}}' is missing. 
+                                      Either change the calling Html.Partial("{{helperSpecs.CodeFileName}}", { {{name}} = ... } ),
+                                      user {{callReqNull}} to get it automatically if not found
+                                      or use {{callReqFalse}} to make it return null.
+                                      """, nameof(name));
+    }
+
+
+    #endregion
 
     #region Numbers
 

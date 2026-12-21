@@ -1,6 +1,6 @@
 ﻿using ToSic.Sxc.Render.StaticAssets.Sys;
 
-namespace ToSic.Sxc.Tests.Blocks.Output;
+namespace ToSic.Sxc.Blocks.Output;
 
 
 public class BlockResourceExtractorGetHtmlAttributesTests

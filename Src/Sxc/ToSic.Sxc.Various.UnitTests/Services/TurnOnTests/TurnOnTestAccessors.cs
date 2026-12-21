@@ -1,6 +1,4 @@
-﻿using ToSic.Sxc.Services;
-
-namespace ToSic.Sxc.Tests.ServicesTests.TurnOnTests;
+﻿namespace ToSic.Sxc.Services.TurnOnTests;
 
 internal static class TurnOnTestAccessors
 {

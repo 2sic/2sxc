@@ -3,7 +3,7 @@ using ToSic.Eav.Data.Build;
 using ToSic.Sxc.Search.Sys;
 using Xunit.DependencyInjection;
 
-namespace ToSic.Sxc.Tests.Search;
+namespace ToSic.Sxc.Search;
 
 [Startup(typeof(StartupTestsEavDataBuild))]
 public class SearchIndexingBodyTests(IDataFactory dataFactory)

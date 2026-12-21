@@ -47,7 +47,7 @@ internal abstract class ToolbarRuleTargeted: ToolbarRule
 
     protected virtual string DecoratorTypeName => field
         ??= (Target as ICanBeEntity)?.Entity.Type.Name
-        ?? "";
+            ?? "";
 
     private ToolbarButtonDecorator? Decorator => _decorator.Get(() =>
         DecoratorTypeName.HasValue()

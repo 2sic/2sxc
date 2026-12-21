@@ -53,7 +53,7 @@ public class AppQueryController : ControllerBase, IHasLog, IAppQueryController
         [FromRoute] string name,
         [FromQuery] int? appId = null,
         [FromRoute] string stream = null,
-        [FromQuery] bool? includeGuid = false
+        [FromQuery] bool? includeGuid = null
     )
     {
         this.PrepareRequestBlock();
@@ -68,7 +68,7 @@ public class AppQueryController : ControllerBase, IHasLog, IAppQueryController
         QueryParametersDtoFromClient more,
         [FromQuery] int? appId = null,
         [FromRoute] string stream = null,
-        [FromQuery] bool? includeGuid = false
+        [FromQuery] bool? includeGuid = null
     )
     {
         this.PrepareRequestBlock();

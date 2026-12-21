@@ -26,7 +26,7 @@ public class DataControllerReal(
 {
     public const string LogSuffix = "DataCtrl";
 
-    public FileResult BundleExport(int appId, Guid exportConfiguration, int indentation)
+    public ResponseResult BundleExport(int appId, Guid exportConfiguration, int indentation)
         => bundleFile.New(appId).JsonBundleExport(userLazy.Value, exportConfiguration, indentation);
 
     public ImportResult BundleImport(HttpUploadedFile uploadInfo, int zoneId, int appId)

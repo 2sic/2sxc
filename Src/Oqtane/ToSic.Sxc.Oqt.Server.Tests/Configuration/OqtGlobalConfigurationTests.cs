@@ -5,6 +5,7 @@ using ToSic.Sxc.Oqt.Server.Configuration;
 using ToSic.Sxc.Oqt.Server.Context;
 using ToSic.Sys.Configuration;
 using ToSic.Sys.DI;
+using ToSic.Sys.Run.Startup;
 
 namespace ToSic.Sxc.Oqt.Configuration;
 
@@ -18,6 +19,7 @@ public class OqtGlobalConfigurationTests
         const string expected = "Data Source=.;Initial Catalog=TenantDb;Integrated Security=True;";
 
         var services = new ServiceCollection()
+            .AddSysCoreDiServiceProviderTac()
             .AddScoped<IOqtTenantContext>(_ => new FakeOqtTenantContext(
                 new OqtTenantContextInfo(
                     TenantId: 7,

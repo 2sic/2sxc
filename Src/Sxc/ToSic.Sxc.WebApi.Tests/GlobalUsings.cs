@@ -11,12 +11,6 @@ global using ToSic.Sys.DI;
 global using ToSic.Sys.Logging;
 
 
-#if NETFRAMEWORK
-global using THttpResponseType = System.Net.Http.HttpResponseMessage;
-#else
-global using THttpResponseType = Microsoft.AspNetCore.Mvc.IActionResult;
-#endif
-
 #if NETCOREAPP
 global using Microsoft.AspNetCore.Mvc;
 #endif

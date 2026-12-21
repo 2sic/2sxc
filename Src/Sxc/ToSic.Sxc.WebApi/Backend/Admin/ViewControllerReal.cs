@@ -18,7 +18,8 @@ public class ViewControllerReal(
     public bool Delete(int appId, int id) => workViewDelete.New(appId).DeleteViewWithSiteSwitchCheck(id);
 
     /// <inheritdoc />
-    public FileResult Json(int appId, int viewId) => viewExportImport.Value.DownloadViewAsJson(appId, viewId);
+    public ResponseResult Json(int appId, int viewId)
+        => viewExportImport.Value.DownloadViewAsJson(appId, viewId);
 
     /// <summary>
     /// This method is not implemented for ControllerReal, because ControllerReal implements Import(HttpUploadedFile uploadInfo, int zoneId, int appId)

@@ -46,7 +46,7 @@ public class ViewController : ControllerBase, IHasLog, IViewController
     [HttpGet]
     [AllowAnonymous] // will do security check internally
     public IActionResult Json(int appId, int viewId)
-        => Real.Json(appId, viewId).ToHttpResponse();
+        => Real.Json(appId, viewId).ToHttpResponse(this);
 
     /// <inheritdoc />
     [HttpPost]

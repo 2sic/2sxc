@@ -18,6 +18,15 @@ partial record ToolbarBuilder
     public IToolbarBuilder Condition(bool condition)
         => this with { Configuration = Configuration with { Condition = condition } };
 
+    public IToolbarBuilder Branch(
+        bool condition,
+        NoParamOrder npo = default,
+        Func<IToolbarBuilder, IToolbarBuilder>? ifTrue = default,
+        Func<IToolbarBuilder, IToolbarBuilder>? ifFalse = default)
+        => condition
+            ? (ifTrue != null ? ifTrue(this) : this)
+            : (ifFalse != null ? ifFalse(this) : this);
+
     public IToolbarBuilder Condition(Func<bool> condition)
         => this with { Configuration = Configuration with { ConditionFunc = condition } };
 

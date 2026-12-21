@@ -2,7 +2,7 @@
 <package>
   <metadata>
     <id>ToSic.Sxc.Oqtane.Install</id>
-    <version>22.03.00</version>
+    <version>23.00.00</version>
     <authors>2sic internet solutions GmbH, Switzerland</authors>
     <owners>2sic internet solutions GmbH, Switzerland</owners>
     <title>2sxc CMS and Meta-Module for Oqtane</title>
@@ -26,21 +26,25 @@
   <files>
     <file src="images\1000.png" target="images\" />
     <file src="README.md" target="docs\" />
-    <file src="..\ToSic.Sxc.Oqt.Package\bin\Release\$targetframework$\ToSic.*.dll" exclude="**\ToSic.Sxc.Oqtane.Package.dll" target="lib\$targetframework$" />
-    <file src="..\ToSic.Sxc.Oqt.Package\bin\Release\$targetframework$\ToSic.*.pdb" exclude="**\ToSic.Sxc.Oqtane.Package.pdb" target="lib\$targetframework$" />
+    <!-- Keep the package project, Enterprise, tutorial and Aspire assemblies out of the module. -->
+    <file src="..\ToSic.Sxc.Oqt.Package\bin\Release\$targetframework$\ToSic.*.dll" target="lib\$targetframework$"
+          exclude="**\ToSic.Sxc.Oqtane.Package.dll;**\ToSic.Sxc.Dnn.Enterprise.dll;**\ToSic.Tutorial.DataSource.Basic.dll;**\ToSic.Sxc.*.Aspire.dll" />
+    <file src="..\ToSic.Sxc.Oqt.Package\bin\Release\$targetframework$\ToSic.*.pdb" target="lib\$targetframework$"
+          exclude="**\ToSic.Sxc.Oqtane.Package.pdb;**\ToSic.Sxc.Dnn.Enterprise.pdb;**\ToSic.Tutorial.DataSource.Basic.pdb;**\ToSic.Sxc.*.Aspire.pdb" />
     <file src="..\..\Data\App_Data\new-app\**\*.*" target="Content\2sxc\system\App_Data\new-app" />
     <file src="..\..\Data\App_Data\system\**\*.*" target="Content\2sxc\system\App_Data\system" />
     <file src="..\..\Dnn\ToSic.Sxc.Dnn\ImportExport\**\*.*" target="Content\2sxc\system\ImportExport" />
     <file src="..\ToSic.Sxc.Oqt.Server\wwwroot\Modules\ToSic.Sxc.Oqtane\**\*.*" exclude="**\*.map;" target="wwwroot\Modules\ToSic.Sxc.Oqtane" />
     <!-- XML documentation -->
-    <file src="..\ToSic.Sxc.Oqt.Package\bin\Release\$targetframework$\ToSic.*.xml" exclude="**\ToSic.Sxc.Oqtane.Package.xml" target="lib\$targetframework$" />
+    <file src="..\ToSic.Sxc.Oqt.Package\bin\Release\$targetframework$\ToSic.*.xml" target="lib\$targetframework$"
+          exclude="**\ToSic.Sxc.Oqtane.Package.xml;**\ToSic.Sxc.Dnn.Enterprise.xml;**\ToSic.Tutorial.DataSource.Basic.xml;**\ToSic.Sxc.*.Aspire.xml" />
     <!-- 3rd party dependencies -->
 
     <!-- ToSic.Sxc.Dnn.Main PackageReference -->
     <file src="..\ToSic.Sxc.Oqt.Server\bin\Release\$targetframework$\Connect.Koi.dll" target="lib\$targetframework$" />
     <!-- ToSic.Eav.DataSources PackageReference -->
     <file src="..\ToSic.Sxc.Oqt.Server\bin\Release\$targetframework$\CsvHelper.dll" target="lib\$targetframework$" />
-    <!-- Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation 10.0.9 transitive dependency: Microsoft.AspNetCore.Mvc.Razor.Extensions -->
+    <!-- Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation transitive dependency: Microsoft.AspNetCore.Mvc.Razor.Extensions -->
     <file src="..\ToSic.Sxc.Oqt.Server\bin\Release\$targetframework$\Microsoft.AspNetCore.Mvc.Razor.Extensions.dll" target="lib\$targetframework$" />
     <!-- ToSic.Sxc.Razor PackageReference -->
     <file src="..\ToSic.Sxc.Oqt.Server\bin\Release\$targetframework$\Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation.dll" target="lib\$targetframework$" />
@@ -52,7 +56,7 @@
     <file src="..\ToSic.Sxc.Oqt.Server\bin\Release\$targetframework$\Microsoft.CodeAnalysis.dll" target="lib\$targetframework$" />
     <!-- Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation transitive dependency: Microsoft.CodeAnalysis.Razor (>= 6.0.0) -->
     <file src="..\ToSic.Sxc.Oqt.Server\bin\Release\$targetframework$\Microsoft.CodeAnalysis.Razor.dll" target="lib\$targetframework$" />
-    <!-- Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation 10.0.9 transitive dependency: Microsoft.Extensions.DependencyModel -->
+    <!-- Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation transitive dependency: Microsoft.Extensions.DependencyModel -->
     <file src="..\ToSic.Sxc.Oqt.Server\bin\Release\$targetframework$\Microsoft.Extensions.DependencyModel.dll" target="lib\$targetframework$" />
     <!-- ToSic.Sxc dependency -->
     <file src="..\ToSic.Sxc.Oqt.Server\bin\Release\$targetframework$\System.Runtime.Caching.dll" target="lib\$targetframework$" />

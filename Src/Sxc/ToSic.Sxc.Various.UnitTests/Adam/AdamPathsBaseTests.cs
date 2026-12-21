@@ -1,6 +1,6 @@
 using ToSic.Sxc.Adam.Sys.Paths;
 
-namespace ToSic.Sxc.Tests.Adam;
+namespace ToSic.Sxc.Adam;
 
 
 public class AdamPathsBaseTests

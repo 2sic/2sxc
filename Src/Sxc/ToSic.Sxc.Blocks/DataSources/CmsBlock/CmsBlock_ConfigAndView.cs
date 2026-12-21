@@ -22,7 +22,10 @@ partial class CmsBlock
         if (!config.IsOk)
             return new(false, default, config.ErrorsSafe());
 
-        var view = config.Result.View;
+        // A preview can select a different view or run before the first view is saved.
+        var view = blockCtx.ValueOptional is { ViewIsReady: true } block
+            ? block.View
+            : config.Result.View;
         return view == null
             // problem, no view
             ? new(false, default, Error.Create(title: "CmsBlock View Missing",

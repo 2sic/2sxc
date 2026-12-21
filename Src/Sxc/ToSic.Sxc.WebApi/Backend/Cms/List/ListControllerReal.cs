@@ -100,7 +100,7 @@ public class ListControllerReal(
         var block = ctxService.BlockRequired();
         var target = parent == null
             ? (block.Configuration as ICanBeEntity)?.Entity
-            : block.Context.AppReaderRequired.List.GetOne(parent.Value);
+            : block.Context.AppReaderRequired.List.TryGetOne(parent.Value);
 
         return target == null
             ? throw new($"Can't find parent {parent}")

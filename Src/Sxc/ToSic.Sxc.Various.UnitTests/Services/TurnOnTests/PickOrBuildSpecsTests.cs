@@ -2,7 +2,7 @@
 using System.Text.Json;
 using ToSic.Sxc.Services.TurnOn.Sys;
 
-namespace ToSic.Sxc.Tests.ServicesTests.TurnOnTests;
+namespace ToSic.Sxc.Services.TurnOnTests;
 
 
 public class PickOrBuildSpecsTests

@@ -36,7 +36,7 @@ public class ViewController : DnnApiController, IViewController
     [HttpGet]
     [AllowAnonymous] // will do security check internally
     public HttpResponseMessage Json(int appId, int viewId)
-        => Real.Json(appId, viewId).ToHttpResponse();
+        => Real.Json(appId, viewId).ToHttpResponse(this);
 
     /// <inheritdoc />
     [HttpPost]

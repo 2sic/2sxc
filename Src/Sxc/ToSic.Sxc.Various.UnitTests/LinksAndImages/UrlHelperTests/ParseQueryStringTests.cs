@@ -1,8 +1,8 @@
 ﻿using System.Collections.Specialized;
 using ToSic.Sxc.Web.Sys.Url;
-using static ToSic.Sxc.Tests.LinksAndImages.ParametersTestExtensions;
+using static ToSic.Sxc.LinksAndImages.ParametersTestExtensions;
 
-namespace ToSic.Sxc.Tests.LinksAndImages.UrlHelperTests;
+namespace ToSic.Sxc.LinksAndImages.UrlHelperTests;
 
 
 public class ParseQueryStringTests

@@ -30,7 +30,8 @@
     <Message Text="Running PostBuild" Importance="high"/>
     <!-- XML documentation -->
     <ItemGroup Condition="'$(Configuration)'=='Release'">
-      <AssemblyDocumentation Include="$(OutDir)\ToSic.*.xml" Exclude="**\ToSic.Sxc.Oqtane.Package.xml" />
+      <AssemblyDocumentation Include="$(OutDir)\ToSic.*.xml"
+                             Exclude="**\ToSic.Sxc.Oqtane.Package.xml;**\ToSic.Sxc.Dnn.Enterprise.xml;**\ToSic.Tutorial.DataSource.Basic.xml;**\ToSic.Sxc.*.Aspire.xml" />
     </ItemGroup>
     <!-- Run the modification task for each documentation file -->
     <ModifyXmlDocumentation XmlDocumentationPath="%(AssemblyDocumentation.Identity)" Condition="'$(Configuration)'=='Release'"/>

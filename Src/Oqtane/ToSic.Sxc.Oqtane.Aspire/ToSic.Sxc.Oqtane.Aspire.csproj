@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../SharedImports/CsProj.Props/TargetFrameworkAndCSharp-NetCore.props" />
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <!-- Compile against IServerStartup without restoring the host's entire application stack. -->
+    <PackageDownload Include="Oqtane.Server" Version="[10.2.0]" />
+    <Reference Include="Oqtane.Server" HintPath="$(NuGetPackageRoot)/oqtane.server/10.2.0/lib/net10.0/Oqtane.Server.dll" Private="false" />
+    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.19.0" />
+    <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.19.0" />
+  </ItemGroup>
+
+  <Import Project="../ToSic.Sxc.Oqt.Package/BuildScripts/LoadBuildConfig.Targets" Condition="'$(Configuration)' == 'Debug'" />
+  <Import Project="../../Integration/Aspire/CopyAspireDemo.targets" />
+
+  <Target Name="GetAspireHosts" DependsOnTargets="BuildConfigTarget">
+    <ItemGroup>
+      <OqtaneRoot Include="$(OqtaneTargets)" />
+      <AspireDependency Include="OpenTelemetry.dll;OpenTelemetry.Api.dll;OpenTelemetry.Api.ProviderBuilderExtensions.dll" />
+      <AspireDependency Include="OpenTelemetry.Exporter.OpenTelemetryProtocol.dll;OpenTelemetry.Extensions.Hosting.dll" />
+    </ItemGroup>
+    <!-- Ask the server for its actual output path. Its framework can differ from the plugin's. -->
+    <MSBuild Projects="@(OqtaneRoot->'%(Identity)Oqtane.Server.csproj')" Targets="GetTargetPath"
+             Properties="Configuration=Debug;EnableDefaultItems=false" RemoveProperties="TargetFramework;TargetFrameworks;OutDir;OutputPath">
+      <Output TaskParameter="TargetOutputs" ItemName="AspireHost" />
+    </MSBuild>
+  </Target>
+</Project>

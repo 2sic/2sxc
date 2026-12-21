@@ -1,6 +1,6 @@
 ﻿using ToSic.Sxc.Edit.Toolbar;
 
-namespace ToSic.Sxc.Tests.ServicesTests.ToolbarService;
+namespace ToSic.Sxc.Edit.TweakButtonTests;
 
 internal static class TweakButtonTestAccessors
 {

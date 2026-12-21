@@ -63,7 +63,7 @@ public class EntityController : ControllerBase, IHasLog, IEntityController
     [HttpGet]
     [AllowAnonymous] // will do security check internally
     public IActionResult Json(int appId, int id, string prefix, bool withMetadata)
-        => Real.Json(appId, id, prefix, withMetadata).ToHttpResponse();
+        => Real.Json(appId, id, prefix, withMetadata).ToHttpResponse(this);
 
 
     /// <inheritdoc/>
@@ -79,7 +79,7 @@ public class EntityController : ControllerBase, IHasLog, IEntityController
         ExportLanguageResolution languageReferences, 
         string selectedIds = null)
         => Real.Download(appId, language, defaultLanguage, contentType, recordExport, resourcesReferences,
-            languageReferences, selectedIds).ToHttpResponse();
+            languageReferences, selectedIds).ToHttpResponse(this);
 
 
     /// <inheritdoc/>

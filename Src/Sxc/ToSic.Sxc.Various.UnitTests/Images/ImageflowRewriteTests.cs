@@ -1,7 +1,6 @@
 ﻿using System.Collections.Specialized;
-using ToSic.Sxc.Images;
 
-namespace ToSic.Sxc.Tests.Images;
+namespace ToSic.Sxc.Images;
 
 
 public class ImageflowRewriteTests

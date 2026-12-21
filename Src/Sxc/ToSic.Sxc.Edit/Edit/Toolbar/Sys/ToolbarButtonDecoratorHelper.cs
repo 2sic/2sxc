@@ -33,7 +33,7 @@ public class ToolbarButtonDecoratorHelper(IAppReaderFactory appReaders, ScopedCa
         var result = type.Metadata
             .GetModels<ToolbarButtonDecorator>()
             .OfType<ToolbarButtonDecorator>()
-            .FirstOrDefault(d => d.Command.EqualsInsensitive(command));
+            .FirstOrDefault(d => d.Command.CsvToArrayWithoutEmpty().Contains(command, StringComparer.OrdinalIgnoreCase));
 
         cache.Cache[cacheKey] = result;
 

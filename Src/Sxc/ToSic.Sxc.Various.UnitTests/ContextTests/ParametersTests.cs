@@ -1,9 +1,9 @@
 ﻿using ToSic.Sxc.Context;
-using static ToSic.Sxc.Tests.ContextTests.ParametersTestData;
-using static ToSic.Sxc.Tests.LinksAndImages.ParametersTestExtensions;
+using static ToSic.Sxc.ContextTests.ParametersTestData;
+using static ToSic.Sxc.LinksAndImages.ParametersTestExtensions;
 #pragma warning disable xUnit1026
 
-namespace ToSic.Sxc.Tests.ContextTests;
+namespace ToSic.Sxc.ContextTests;
 
 
 public class ParametersTests

@@ -116,11 +116,10 @@ internal class CSharpGeneratorHelper(CSharpCodeSpecs specs, ILog parentLog): Hel
         return l.Return(new("class", start, closing: $"{indent}}}\n"));
     }
 
-    public static string GeneratorHeader(FileGeneratorSpecs generator, CSharpCodeSpecs specs, string userName) =>
+    public static string GeneratorHeader(FileGeneratorSpecs generator, CSharpCodeSpecs specs) =>
         $"""
          // Generator:   {generator.Name}
          // App/Edition: {specs.AppName}/{specs.SetSpecs.Edition}
-         // User:        {userName}
          """;
 
     public static string DoNotModifyMessage = """

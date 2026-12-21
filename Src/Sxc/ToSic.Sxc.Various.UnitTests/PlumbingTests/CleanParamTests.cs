@@ -1,6 +1,6 @@
 ﻿using ToSic.Sxc.Sys.Plumbing;
 
-namespace ToSic.Sxc.Tests.PlumbingTests;
+namespace ToSic.Sxc.PlumbingTests;
 
 
 public class CleanParamTests

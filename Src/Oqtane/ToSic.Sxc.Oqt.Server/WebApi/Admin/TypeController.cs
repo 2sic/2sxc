@@ -61,7 +61,7 @@ public class TypeController : ControllerBase, IHasLog, ITypeController
     [HttpGet]
     [AllowAnonymous] // will do security check internally
     public IActionResult Json(int appId, string name)
-        => Real.Json(appId, name).ToHttpResponse();
+        => Real.Json(appId, name).ToHttpResponse(this);
 
 
     [HttpPost]
@@ -73,5 +73,5 @@ public class TypeController : ControllerBase, IHasLog, ITypeController
     [HttpGet]
     [AllowAnonymous] // will do security check internally
     public IActionResult JsonBundleExport(int appId, Guid exportConfiguration, int indentation = 0)
-        => Real.JsonBundleExport(appId, exportConfiguration, indentation).ToHttpResponse();
+        => Real.JsonBundleExport(appId, exportConfiguration, indentation).ToHttpResponse(this);
 }

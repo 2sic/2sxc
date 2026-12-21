@@ -1,8 +1,7 @@
-﻿using ToSic.Sxc.Edit.Toolbar;
-using ToSic.Sxc.Edit.Toolbar.Sys;
+﻿using ToSic.Sxc.Edit.Toolbar.Sys;
 using ToSic.Sxc.Edit.Toolbar.Sys.Rules;
 
-namespace ToSic.Sxc.Tests.EditTests.ToolbarRuleTests;
+namespace ToSic.Sxc.Edit.ToolbarRuleTests;
 
 /// <summary>
 /// Just a wrapper around toolbar rules, so we can test it, as the constructor is protected.

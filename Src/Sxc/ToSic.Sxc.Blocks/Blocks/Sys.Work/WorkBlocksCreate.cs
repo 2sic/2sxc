@@ -32,7 +32,7 @@ public class WorkBlocksCreate(AppWorkChain<WorkEntityCreate> workEntCreate, AppW
 
         #region attach to the current list of items
 
-        var cbEnt = MyOptions.AppReader.List.GetOne(parentId)
+        var cbEnt = MyOptions.AppReader.List.TryGetOne(parentId)
                     ?? throw new NullReferenceException($"Tried to use the just-created entity with id '{parentId}' but can't find it.");
         var blockList = cbEnt.Children(field);
 

@@ -3,13 +3,11 @@ using ToSic.Sxc.Code.Generate.Sys;
 namespace ToSic.Sxc.Code.Generate.Data;
 
 /// <summary>
-/// 
+/// Specs to generate a single C# file for a content type
 /// </summary>
-/// <param name="UserName">Gets the username for file generation</param>
 internal record CSharpFileSpecs(
     CSharpCodeSpecs FileSetSpecs,
     IContentType Type,
-    string UserName,
     string BaseName
 )
 {

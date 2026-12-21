@@ -1,7 +1,7 @@
 ﻿using ToSic.Sxc.Context.Sys;
-using static ToSic.Sxc.Tests.ContextTests.ParametersTestData;
+using static ToSic.Sxc.ContextTests.ParametersTestData;
 
-namespace ToSic.Sxc.Tests.ContextTests;
+namespace ToSic.Sxc.ContextTests;
 
 
 public class ParametersToStringTests

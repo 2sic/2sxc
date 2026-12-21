@@ -80,7 +80,7 @@ public class AppExtensionsController : ControllerBase, IHasLog, IAppExtensionsCo
     [HttpGet]
     [Authorize(Roles = RoleNames.Admin)]
     public IActionResult Download(int appId, string name)
-        => Real.Download(appId, name).ToHttpResponse();
+        => Real.Download(appId, name).ToHttpResponse(this);
 
     /// <inheritdoc />
     [HttpDelete]

@@ -42,7 +42,7 @@ public class AppPartsController: DnnApiController, IAppPartsController
         => Real
             .Export(zoneId: zoneId, appId: appId, contentTypeIdsString: contentTypeIdsString,
                 entityIdsString: entityIdsString, templateIdsString: templateIdsString)
-            .ToHttpResponse();
+            .ToHttpResponse(this);
 
 
     /// <inheritdoc />

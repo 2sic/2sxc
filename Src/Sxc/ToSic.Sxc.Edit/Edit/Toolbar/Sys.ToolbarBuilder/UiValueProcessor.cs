@@ -1,5 +1,4 @@
 ﻿using System.Text.Json;
-using ToSic.Eav.Serialization.Sys;
 using ToSic.Eav.Serialization.Sys.Json;
 using ToSic.Sxc.Web.Sys.Url;
 using ToSic.Sys.Utils;
@@ -9,7 +8,7 @@ namespace ToSic.Sxc.Edit.Toolbar.Sys.ToolbarBuilder;
 
 internal class UiValueProcessor: IUrlParameterInGroupOperation
 {
-    private const string Json64Prefix = "json64:";
+    internal const string Json64Prefix = "json64:";
 
     public UrlParameter? Process(UrlParameter? set) =>
         set?.Value == null
@@ -24,7 +23,7 @@ internal class UiValueProcessor: IUrlParameterInGroupOperation
                 // For Data or Notes: must always be an object and base64
                 KeyData or KeyNote => set with
                 {
-                    Value = $"{Json64Prefix}{Base64.Utf8ToBase64(JsonSerializer.Serialize(set.Value, JsonOptions.SafeJsonForHtmlAttributes))}"
+                    Value = $"{Json64Prefix}{JsonSerializer.Serialize(set.Value, JsonOptions.SafeJsonForHtmlAttributes).Utf8ToBase64()}"
                 },
 
                 // All others such as icons - make safe

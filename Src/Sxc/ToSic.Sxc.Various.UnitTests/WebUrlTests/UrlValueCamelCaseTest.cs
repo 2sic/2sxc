@@ -1,6 +1,6 @@
 ﻿using ToSic.Sxc.Web.Sys.Url;
 
-namespace ToSic.Sxc.Tests.WebUrlTests;
+namespace ToSic.Sxc.WebUrlTests;
 
 
 public class UrlValueCamelCaseTest

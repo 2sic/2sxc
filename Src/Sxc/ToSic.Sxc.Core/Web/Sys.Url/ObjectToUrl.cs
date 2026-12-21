@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Diagnostics.CodeAnalysis;
+using System.Net;
 using ToSic.Sys.Performance;
 using ToSic.Sys.Utils;
 using ToSic.Sys.Utils.Types;
@@ -114,6 +115,7 @@ public class ObjectToUrl
             set = setOrNull;
         }
 
+        // Handle null and strings early, as it's also enumerable
         switch (set.Value)
         {
             case null: return null;
@@ -122,7 +124,7 @@ public class ObjectToUrl
 
         var valueType = set.Value.GetType();
 
-        // Check array - not sure yet if we care
+        // Check array and List<T> / IEnumerable<T>
         if (set.Value is IEnumerable enumerable)
         {
             var isGeneric = valueType.IsGenericType;
@@ -132,11 +134,13 @@ public class ObjectToUrl
 
             // If no match, this is so unexpected that we better throw, so the developer notices early during development
             if (valueElemType == null)
-                throw new ArgumentNullException($"The field: '{set.FullName}', isGeneric: {isGeneric} with base type {valueType} to add to url seems to have a confusing setup");
+                throw new ArgumentNullException(
+                    $"The field: '{set.FullName}', isGeneric: {isGeneric} with base type {valueType} to add to url seems to have a confusing setup");
 
             // It's an IEnumerable of primitive types or strings, so we can serialize it as a single string with a separator
             if (valueElemType.IsPrimitive || valueElemType == typeof(string))
-                return new UrlParamKvp(set.FullName, $"{MyOptions.ArrayBoxStart}{string.Join(MyOptions.ArraySeparator, enumerable.Cast<object>())}{MyOptions.ArrayBoxEnd}");
+                return new UrlParamKvp(set.FullName,
+                    $"{MyOptions.ArrayBoxStart}{string.Join(MyOptions.ArraySeparator, enumerable.Cast<object>())}{MyOptions.ArrayBoxEnd}");
 
             return new UrlParamKvp(set.FullName, "array-like-but-unclear-what");
         }

@@ -1,6 +1,8 @@
 ﻿using System.Collections;
 using System.Collections.Immutable;
 using System.Text.Json;
+using ToSic.Eav.Serialization.Sys.Json;
+using ToSic.Sxc.Edit.Toolbar.Sys.ToolbarBuilder;
 using ToSic.Sxc.Web.Sys.Url;
 using ToSic.Sys.Utils;
 
@@ -110,8 +112,39 @@ internal class TweakButton: ITweakButton
     public ITweakButton Group(string value)
         => value.IsEmptyOrWs() ? this : Ui(ToolbarConstants.RuleGroup, value);
 
-    public ITweakButton Icon(string value)
-        => value.IsEmptyOrWs() ? this : Ui(new { icon = value });
+    //public ITweakButton Icon(string value)
+    //    => Icon(value, npo: default, name: default);
+
+    public ITweakButton Icon(
+        string? value = default,
+        NoParamOrder npo = default,
+        string? name = default,
+        bool? show = default)
+    {
+        // If show is false (not null/true) then prioritize this...but only if we have a name,
+        // otherwise we don't know what to hide, so then we just ignore it and continue with the normal logic
+        if (show is false)
+            return name.IsEmptyOrWs()
+                ? this
+                // if it's false, hide the icon, but only if a name was provided, otherwise it's just ignored
+                : Ui(new ObjectToUrl().SerializeChild($"{name}=false", prefix: "icons:"));
+
+        return value.IsEmptyOrWs()
+                ? this
+                : name.IsEmptyOrWs()
+                    ? Ui(new { icon = value })
+                    // 2dm 2026-12-17 The following is a bit hacky, it uses the pattern
+                    // we already use for parameters.
+                    // It's not really nice, it would be better to pass in a dictionary,
+                    // But the internal conversion system does not properly merge these objects if we apply it multiple times
+                    // in which case only the last addition would be preserved
+                    // So for now it's ugly, but the JS picks it up just like parameters and gets it to work
+                    //: Ui(new { icons = new Dictionary<string, string> { { name, value } } });
+                    : Ui(new ObjectToUrl().SerializeChild(
+                        $"{name}={UiValueProcessor.Json64Prefix}{JsonSerializer.Serialize(value, JsonOptions.SafeJsonForHtmlAttributes).Utf8ToBase64()}",
+                        prefix: "icons:"));
+    }
+
 
     public ITweakButton Classes(string value)
         => value.IsEmptyOrWs() ? this : Ui(ToolbarConstants.RuleClass, value);
@@ -189,7 +222,7 @@ internal class TweakButton: ITweakButton
         {
             null => null,
             string str => str,
-            bool bln => bln.ToString().ToLower(),
+            bool bln => bln ? "true" : "false",
             IEnumerable => JsonSerializer.Serialize(value),
             _ => value.ToString()
         };

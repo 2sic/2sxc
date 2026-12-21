@@ -35,13 +35,13 @@ public class ViewsExportImport(
             workEntSave, serverPaths, envLogger, jsonReader, jsonWriter, appIconHelpers, impExpHelpers, qDefBuilder, site
         ])
 {
-    public FileResult DownloadViewAsJson(int appId, int viewId)
+    public ResponseResult DownloadViewAsJson(int appId, int viewId)
     {
-        var l = Log.Fn<FileResult>($"{appId}, {viewId}");
+        var l = Log.Fn<ResponseResult>($"{appId}, {viewId}");
         var (appReader, appPaths) = impExpHelpers.New().GetReaderAndPathsAfterZoneSwitchPermissionCheck(site.ToAppIdentity(appId));
         var bundle = new BundleEntityWithAssets
         {
-            Entity = appReader.List.GetOne(viewId)!.IfOfType(Settings.TemplateContentType)!
+            Entity = appReader.List.TryGetOne(viewId).KeepIfTypeIs(Settings.TemplateContentType)!
         };
 
         // Attach files
@@ -60,7 +60,7 @@ public class ViewsExportImport(
 
         var serialized = jsonWriter.Value.Serialize(bundle, 0);
 
-        var result = new FileResult
+        var file = new FileResult
         {
             FileName = ("View" + "." + bundle.Entity.GetBestTitle() +
                         ImpExpConstants.Extension(ImpExpConstants.Files.json))
@@ -68,10 +68,7 @@ public class ViewsExportImport(
             ContentType = MimeTypeConstants.Json,
             FileBytes = System.Text.Encoding.UTF8.GetBytes(serialized)
         };
-        return l.Return(result);
-        //return logCall.ReturnAsOk(responseMaker.File(serialized,
-        //    ("View" + "." + bundle.Entity.GetBestTitle() + ImpExpConstants.Extension(ImpExpConstants.Files.json))
-        //    .RemoveNonFilenameCharacters()));
+        return l.ReturnAsOk(ResponseResult.FromFile(file));
     }
 
     private BundleEntityWithAssets TryAddAsset(BundleEntityWithAssets bundle, string webPath, string relativePath)

@@ -1,4 +1,4 @@
-﻿namespace ToSic.Sxc.Tests.LinksAndImages;
+﻿namespace ToSic.Sxc.LinksAndImages.UrlParts;
 
 
 public class UrlPartsTrivial: UrlPartsTestBase

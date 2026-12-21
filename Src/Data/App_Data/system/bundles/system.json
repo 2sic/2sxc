@@ -1469,7 +1469,7 @@
               },
               {
                 "Id": 185423,
-                "Version": 1,
+                "Version": 2,
                 "Guid": "cd6417ac-70be-4cb3-b33d-2525ad781b30",
                 "Type": {
                   "Id": "9db5de57-7c16-4370-8d16-a8bf4cfe8e5b",
@@ -1482,6 +1482,9 @@
                     },
                     "StoreType": {
                       "en-us": ""
+                    },
+                    "Title": {
+                      "*": "Protect Permissions"
                     }
                   },
                   "Boolean": {
@@ -3914,7 +3917,7 @@
               },
               {
                 "Id": 185420,
-                "Version": 1,
+                "Version": 2,
                 "Guid": "fb72c3d4-43bf-4daf-9717-c9610bf56c8d",
                 "Type": {
                   "Id": "9db5de57-7c16-4370-8d16-a8bf4cfe8e5b",
@@ -3927,6 +3930,9 @@
                     },
                     "StoreType": {
                       "en-us": ""
+                    },
+                    "Title": {
+                      "*": "Don't save InsightsLoggingCustomized"
                     }
                   },
                   "Number": {
@@ -10213,6 +10219,97 @@
                 ]
               },
               {
+                "Name": "AutoGenerate",
+                "Type": "Boolean",
+                "InputType": "boolean-default",
+                "IsTitle": false,
+                "Metadata": [
+                  {
+                    "Id": 185426,
+                    "Version": 3,
+                    "Guid": "af9affc8-309e-4c07-a9e3-7f9253facdfb",
+                    "Type": {
+                      "Id": "@All",
+                      "Name": "@All"
+                    },
+                    "Attributes": {
+                      "String": {
+                        "CustomJavaScript": {
+                          "en-us": ""
+                        },
+                        "DefaultValue": {
+                          "en-us": "true"
+                        },
+                        "InputType": {
+                          "en-us": "boolean-default"
+                        },
+                        "Name": {
+                          "en-us": "AutoGenerate"
+                        },
+                        "Notes": {
+                          "en-us": ""
+                        },
+                        "Placeholder": {
+                          "en-us": ""
+                        },
+                        "ValidationRegExJavaScript": {
+                          "en-us": ""
+                        }
+                      },
+                      "Entity": {
+                        "Errors": {
+                          "*": []
+                        },
+                        "Formulas": {
+                          "*": []
+                        },
+                        "Warnings": {
+                          "*": []
+                        }
+                      },
+                      "Boolean": {
+                        "Disabled": {
+                          "en-us": false
+                        },
+                        "DisableTranslation": {
+                          "en-us": false
+                        },
+                        "Required": {
+                          "en-us": false
+                        },
+                        "VisibleInEditUI": {
+                          "en-us": true
+                        }
+                      }
+                    },
+                    "Owner": "unknown"
+                  },
+                  {
+                    "Id": 185428,
+                    "Version": 2,
+                    "Guid": "25e68b9c-73a5-4318-81e4-7178359cb2a7",
+                    "Type": {
+                      "Id": "@Boolean",
+                      "Name": "@Boolean"
+                    },
+                    "Attributes": {
+                      "String": {
+                        "TitleFalse": {
+                          "en-us": "Don't auto-generate code data changes"
+                        },
+                        "TitleIndeterminate": {
+                          "en-us": ""
+                        },
+                        "TitleTrue": {
+                          "en-us": "Auto re-generate code when Types change"
+                        }
+                      }
+                    },
+                    "Owner": "dnn:userid=41"
+                  }
+                ]
+              },
+              {
                 "Name": "CodeGenerator",
                 "Type": "String",
                 "InputType": "string-picker",
@@ -11341,182 +11438,6 @@
                       }
                     },
                     "Owner": "unknown"
-                  }
-                ]
-              },
-              {
-                "Name": "GroupAdvanced",
-                "Type": "Empty",
-                "InputType": "empty-default",
-                "IsTitle": false,
-                "Metadata": [
-                  {
-                    "Id": 185425,
-                    "Version": 4,
-                    "Guid": "0c980309-1e5b-4d92-aa76-c40e955430ab",
-                    "Type": {
-                      "Id": "@All",
-                      "Name": "@All"
-                    },
-                    "Attributes": {
-                      "String": {
-                        "CustomJavaScript": {
-                          "en-us": ""
-                        },
-                        "DefaultValue": {
-                          "en-us": ""
-                        },
-                        "InputType": {
-                          "en-us": "empty-default"
-                        },
-                        "Name": {
-                          "en-us": "Advanced (BETA)"
-                        },
-                        "Notes": {
-                          "en-us": "<p>These features are experimental and probably don't work yet.</p>"
-                        },
-                        "Placeholder": {
-                          "en-us": ""
-                        },
-                        "ValidationRegExJavaScript": {
-                          "en-us": ""
-                        }
-                      },
-                      "Entity": {
-                        "Errors": {
-                          "*": []
-                        },
-                        "Formulas": {
-                          "*": []
-                        },
-                        "Warnings": {
-                          "*": []
-                        }
-                      },
-                      "Boolean": {
-                        "Disabled": {
-                          "en-us": false
-                        },
-                        "DisableTranslation": {
-                          "en-us": false
-                        },
-                        "Required": {
-                          "en-us": false
-                        },
-                        "VisibleInEditUI": {
-                          "en-us": true
-                        }
-                      }
-                    },
-                    "Owner": "unknown"
-                  },
-                  {
-                    "Id": 185427,
-                    "Version": 3,
-                    "Guid": "d0d6962e-329a-4e87-9649-d8dd4824d2f3",
-                    "Type": {
-                      "Id": "@empty-default",
-                      "Name": "@empty-default"
-                    },
-                    "Attributes": {
-                      "Boolean": {
-                        "DefaultCollapsed": {
-                          "en-us": true
-                        }
-                      }
-                    },
-                    "Owner": "dnn:userid=41"
-                  }
-                ]
-              },
-              {
-                "Name": "AutoGenerate",
-                "Type": "Boolean",
-                "InputType": "boolean-default",
-                "IsTitle": false,
-                "Metadata": [
-                  {
-                    "Id": 185426,
-                    "Version": 2,
-                    "Guid": "af9affc8-309e-4c07-a9e3-7f9253facdfb",
-                    "Type": {
-                      "Id": "@All",
-                      "Name": "@All"
-                    },
-                    "Attributes": {
-                      "String": {
-                        "CustomJavaScript": {
-                          "en-us": ""
-                        },
-                        "DefaultValue": {
-                          "en-us": ""
-                        },
-                        "InputType": {
-                          "en-us": "boolean-default"
-                        },
-                        "Name": {
-                          "en-us": "AutoGenerate"
-                        },
-                        "Notes": {
-                          "en-us": ""
-                        },
-                        "Placeholder": {
-                          "en-us": ""
-                        },
-                        "ValidationRegExJavaScript": {
-                          "en-us": ""
-                        }
-                      },
-                      "Entity": {
-                        "Errors": {
-                          "*": []
-                        },
-                        "Formulas": {
-                          "*": []
-                        },
-                        "Warnings": {
-                          "*": []
-                        }
-                      },
-                      "Boolean": {
-                        "Disabled": {
-                          "en-us": false
-                        },
-                        "DisableTranslation": {
-                          "en-us": false
-                        },
-                        "Required": {
-                          "en-us": false
-                        },
-                        "VisibleInEditUI": {
-                          "en-us": true
-                        }
-                      }
-                    },
-                    "Owner": "unknown"
-                  },
-                  {
-                    "Id": 185428,
-                    "Version": 1,
-                    "Guid": "25e68b9c-73a5-4318-81e4-7178359cb2a7",
-                    "Type": {
-                      "Id": "@Boolean",
-                      "Name": "@Boolean"
-                    },
-                    "Attributes": {
-                      "String": {
-                        "TitleFalse": {
-                          "en-us": "Don't auto re-generate code when data changes (default)"
-                        },
-                        "TitleIndeterminate": {
-                          "en-us": ""
-                        },
-                        "TitleTrue": {
-                          "en-us": "Auto re-generate code when Content-Types change"
-                        }
-                      }
-                    },
-                    "Owner": "dnn:userid=41"
                   }
                 ]
               }

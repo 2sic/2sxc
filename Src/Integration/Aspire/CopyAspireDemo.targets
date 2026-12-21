@@ -1,0 +1,34 @@
+<Project>
+  <!-- A manual VS Build must also restore missing demo files when the code is unchanged. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+  </PropertyGroup>
+
+  <Target Name="PrepareAspireDemo" AfterTargets="Build" DependsOnTargets="GetAspireHosts"
+          Condition="'$(Configuration)' == 'Debug' and '$(DesignTimeBuild)' != 'true'">
+    <Warning Condition="'@(AspireHost)' == ''" Text="No host configured for $(TargetName) in $(BuildConfigPath)." />
+  </Target>
+
+  <Target Name="CopyAspireDemo" AfterTargets="PrepareAspireDemo" Condition="'@(AspireHost)' != ''">
+    <Error Condition="!Exists('%(AspireHost.FullPath)') or !Exists('%(AspireHost.RelativeDir)ToSic.Sys.Core.dll')"
+           Text="Build the host and install 2sxc first. Expected %(AspireHost.FullPath) and ToSic.Sys.Core.dll." />
+
+    <!-- Check all shared dependencies before copying. Only the demo plugin belongs to this project. -->
+    <ItemGroup>
+      <AspireFile Include="@(AspireDependency->'$(TargetDir)%(Identity)')">
+        <Bin>%(AspireHost.RelativeDir)</Bin>
+      </AspireFile>
+      <AspirePlugin Include="$(TargetPath)" />
+      <AspirePlugin Include="$(TargetDir)$(TargetName).pdb" Condition="Exists('$(TargetDir)$(TargetName).pdb')" />
+    </ItemGroup>
+    <GetFileHash Files="@(AspireFile)">
+      <Output TaskParameter="Items" ItemName="CheckedFile" />
+    </GetFileHash>
+    <VerifyFileHash File="%(CheckedFile.Bin)%(CheckedFile.Filename).dll" Hash="%(CheckedFile.FileHash)"
+                    Condition="Exists('%(CheckedFile.Bin)%(CheckedFile.Filename).dll')" />
+    <Copy SourceFiles="@(CheckedFile)" DestinationFolder="%(CheckedFile.Bin)"
+          Condition="!Exists('%(CheckedFile.Bin)%(CheckedFile.Filename).dll')" />
+    <Copy SourceFiles="@(AspirePlugin)" DestinationFolder="%(AspireHost.RelativeDir)" SkipUnchangedFiles="true" />
+    <Message Text="Deployed $(TargetName) to %(AspireHost.RelativeDir)" Importance="high" />
+  </Target>
+</Project>

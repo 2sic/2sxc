@@ -17,6 +17,7 @@ using Oqtane.Shared;
 using ToSic.Sxc.Oqt.Server.StartUp;
 using ToSic.Sxc.Web;
 using ToSic.Sys.DI;
+using ToSic.Sys.Run.Startup;
 
 namespace ToSic.Sxc.Oqt.StartUp;
 
@@ -110,7 +111,7 @@ public class OqtEditUiStartupFilterTests
 
     private static ServiceProvider CreateServices()
     {
-        IServiceCollection services = new ServiceCollection();
+        var services = new ServiceCollection().AddSysCoreDiServiceProviderTac();
         foreach (var registration in new ServiceCollection().AddSxcOqtane().Where(s => s.ServiceType == typeof(IStartupFilter)))
             services.Add(registration);
         services.AddScoped<ITenantManager, FakeTenantManager>();

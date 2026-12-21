@@ -59,7 +59,7 @@ public class WorkViewsGetDetailed(
                     IsShared = view.IsShared,
                     EditInfo = new(view.Entity),
                     Metadata = convertToEavLight.Value.SubConverter.CreateListOfSubEntities(view.Metadata, SubEntitySerialization.NeverSerializeChildren()),
-                    Permissions = new() { Count = view.Metadata.Permissions.Count() },
+                    Permissions = new(view),
                     Lightspeed = lightspeed,
                 };
             })

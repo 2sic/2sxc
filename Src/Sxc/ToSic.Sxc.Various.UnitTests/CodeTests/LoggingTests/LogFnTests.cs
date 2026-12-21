@@ -1,4 +1,4 @@
-﻿namespace ToSic.Eav.Core.Tests.LogTests;
+﻿namespace ToSic.Sxc.CodeTests.LoggingTests;
 
 
 public class LogFnTests : LogTestBase
