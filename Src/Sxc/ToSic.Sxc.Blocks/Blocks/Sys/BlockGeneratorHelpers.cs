@@ -4,7 +4,6 @@ using ToSic.Sxc.Apps.Sys;
 using ToSic.Sxc.Apps.Sys.Work;
 using ToSic.Sxc.Blocks.Sys.Work;
 using ToSic.Sxc.DataSources.Sys;
-using ToSic.Sxc.LookUp.Sys;
 
 namespace ToSic.Sxc.Blocks.Sys;
 
@@ -47,7 +46,6 @@ public class BlockGeneratorHelpers(
         // note: requires EditAllowed, which isn't ready till App is created
         // 2dm #???
         var appCtx = appCtxSvc.ContextNew(specs.PureIdentity());
-        //var appWorkCtxPlus = WorkViews.CtxSvc.ContextPlus(specs.PureIdentity());
         var config = appBlocks
             .New(appCtx)
             .GetOrGeneratePreviewConfig(blockIdentifier);

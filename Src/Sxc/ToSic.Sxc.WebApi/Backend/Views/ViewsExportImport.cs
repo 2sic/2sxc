@@ -41,7 +41,7 @@ public class ViewsExportImport(
         var (appReader, appPaths) = impExpHelpers.New().GetReaderAndPathsAfterZoneSwitchPermissionCheck(site.ToAppIdentity(appId));
         var bundle = new BundleEntityWithAssets
         {
-            Entity = appReader.List.TryGetOne(viewId)!.IfOfType(Settings.TemplateContentType)!
+            Entity = appReader.List.TryGetOne(viewId).KeepIfTypeIs(Settings.TemplateContentType)!
         };
 
         // Attach files
