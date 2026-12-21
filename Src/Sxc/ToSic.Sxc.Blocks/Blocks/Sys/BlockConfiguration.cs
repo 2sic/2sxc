@@ -1,6 +1,5 @@
 ﻿using ToSic.Eav.Apps;
 using ToSic.Eav.Apps.Views.Sys;
-using ToSic.Eav.DataSource.Query.Sys;
 using ToSic.Eav.Models;
 using ToSic.Sxc.Blocks.Sys.Views;
 
@@ -17,9 +16,9 @@ public record BlockConfiguration: ModelFromEntityFull, IAppIdentity
 
     public IEntity? PreviewViewEntity { get; }
 
-    public IBlockIdentifier? BlockIdentifierOrNull { get; set; }
+    public IBlockIdentifier? BlockIdentifierOrNull { get; init; }
 
-    public BlockConfiguration(IEntity? entity, IAppIdentity appIdentity, IEntity? previewViewEntity, Generator<QueryDefinitionFactory> qDefBuilder, string languageCode, ILog parentLog):
+    public BlockConfiguration(IEntity? entity, IAppIdentity appIdentity, IEntity? previewViewEntity, string languageCode, ILog parentLog):
         base(entity!, [languageCode])
     {
         parentLog.SubLogOrNull("Blk.Config").A("Entity is " + (entity == null ? "" : "not") + " null");
@@ -28,14 +27,6 @@ public record BlockConfiguration: ModelFromEntityFull, IAppIdentity
         PreviewViewEntity = previewViewEntity;
     }
     
-    // 2026-11-13 2dm: I believe this will never run, because it's only used once after the null check already happened...
-    internal BlockConfiguration ThrowIfMissingData() =>
-        Entity != null
-            ? this
-            : throw new("BlockConfiguration entity is null. " +
-                        "This usually happens when you are duplicating a site, and have not yet imported the other content/apps. " +
-                        "If that is your issue, check 2sxc.org/help?tag=export-import");
-
     /// <summary>
     /// Returns true if a content group entity for this group really exists
     /// Means for example, that the app can't be changed anymore

@@ -49,6 +49,7 @@ public static class StartupSxcBlocks
 
         // Work
         services.TryAddTransient<WorkBlocks>();
+        services.TryAddTransient<WorkBlocksGetAll>();
         services.TryAddTransient<WorkBlocksCreate>();
         services.TryAddTransient<WorkBlocksUpdate>();
         services.TryAddTransient<WorkBlocksAddSlot>();
